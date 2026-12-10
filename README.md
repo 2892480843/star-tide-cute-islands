@@ -9,4 +9,12 @@
 | `star_tide_cute_islands/scenes/`、`art/` | 场景布局、编辑器预制体、模型、美术和音效 |
 | `star_tide_cute_islands/tools/`、`tests/` | 资源生成工具和回归测试 |
 
-编辑器与脚本挂载方式见[造世界编辑器接口与场景说明](star_tide_cute_islands/docs/phase0_api_mapping.md)。继续编辑已保存的原生主场景时，使用换机 ZIP 内的 `editor-project/` 工程。
+## 在造世界编辑器中打开
+
+`editor-project/project-7be2fa50-10e9-49c1-b3ba-478e936c31c6/` 保存了《星潮萌岛奇幻浮空大世界》的主场景、已挂载脚本和工程设定。装好造世界编辑器后，在仓库根目录用随附的命令行工具打开这个目录。
+
+```sh
+douyin-world instance start --project "editor-project/project-7be2fa50-10e9-49c1-b3ba-478e936c31c6" --mode foreground
+```
+
+本机验证使用造世界编辑器 `2.0.1`。线上素材和发布沿用原作者账号。换机 ZIP 另含完整作者工作区与历史预制体。脚本与场景配置见[造世界编辑器接口与场景说明](star_tide_cute_islands/docs/phase0_api_mapping.md)。
