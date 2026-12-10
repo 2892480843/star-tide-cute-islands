@@ -1,0 +1,90 @@
+[
+  {
+    "file": "fish_star.glb",
+    "name": "小星鱼",
+    "triangles": 1654,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      3.058,
+      1.0866,
+      2.0341
+    ]
+  },
+  {
+    "file": "fish_peach_jelly.glb",
+    "name": "蜜桃水母",
+    "triangles": 2484,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      2.0733,
+      1.6135,
+      2.089
+    ]
+  },
+  {
+    "file": "fish_candy_seahorse.glb",
+    "name": "糖果海马",
+    "triangles": 2496,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      1.8367,
+      0.8668,
+      2.7681
+    ]
+  },
+  {
+    "file": "fish_glow_puffer.glb",
+    "name": "荧光团子豚",
+    "triangles": 2378,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      2.3613,
+      1.6013,
+      1.634
+    ]
+  },
+  {
+    "file": "fish_moon_koi.glb",
+    "name": "月光锦鲤",
+    "triangles": 2128,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      3.5398,
+      1.0779,
+      1.8236
+    ]
+  },
+  {
+    "file": "fish_rainbow_lantern.glb",
+    "name": "彩虹灯笼鱼",
+    "triangles": 2372,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      2.7439,
+      1.4296,
+      2.0367
+    ]
+  },
+  {
+    "file": "fish_sunken_chest.glb",
+    "name": "沉星宝箱",
+    "triangles": 2438,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      2.11,
+      1.6239,
+      1.4424
+    ]
+  },
+  {
+    "file": "fish_galaxy_whale.glb",
+    "name": "银河胖胖鲸",
+    "triangles": 2380,
+    "limit": 2500,
+    "blender_width_depth_height_m": [
+      3.6081,
+      1.7089,
+      2.0477
+    ]
+  }
+]

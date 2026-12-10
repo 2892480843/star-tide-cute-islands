@@ -1,0 +1,300 @@
+{
+  "world": "星潮萌岛奇幻浮空大世界",
+  "scene_group": "星潮萌岛 · 星月步道与岛缘配景",
+  "save_status": "committed",
+  "has_unsaved_changes": false,
+  "saved_nodes": {
+    "星月奶油拼花广场地台": {
+      "position_m": [
+        6.5,
+        0,
+        -34
+      ],
+      "walk_colliders": [
+        "Low continuous paving base"
+      ]
+    },
+    "童话卵石步道砖": {
+      "position_m": [
+        13,
+        0,
+        -30.25
+      ],
+      "walk_colliders": [
+        "Stepping stone 1",
+        "Stepping stone 2",
+        "Stepping stone 3"
+      ]
+    },
+    "童话双层蛋糕圆台": {
+      "position_m": [
+        21,
+        0,
+        -25.7
+      ],
+      "walk_colliders": [
+        "Lower peach terrace",
+        "Upper mint terrace"
+      ]
+    },
+    "星星花坛围栏": {
+      "position_m": [
+        22.8,
+        0,
+        -31.1
+      ],
+      "walk_colliders": []
+    },
+    "星草双灌木组合簇": {
+      "position_m": [
+        25.8,
+        0,
+        -29.6
+      ],
+      "walk_colliders": []
+    },
+    "糖果悬崖云岩包边": {
+      "position_m": [
+        21,
+        -0.2,
+        -56.3
+      ],
+      "walk_colliders": []
+    },
+    "星海瀑布浪花潭": {
+      "position_m": [
+        31,
+        -16.22,
+        187.5
+      ],
+      "walk_colliders": []
+    },
+    "星河棉花糖云毯": {
+      "position_m": [
+        11,
+        -24,
+        -83
+      ],
+      "walk_colliders": []
+    }
+  },
+  "test_environment": "造世界编辑器本地预览",
+  "walk_routes": {
+    "plaza": {
+      "walkCase": "plaza",
+      "pass": true,
+      "fault": null,
+      "movement": "MoveContinuously",
+      "jumpInputCount": 0,
+      "blockedFrames": 0,
+      "samples": [
+        {
+          "expected": "walk_main",
+          "hit": "walk_main",
+          "grounded": true,
+          "position": {
+            "x": 2.8,
+            "y": 0.0021,
+            "z": -36.12
+          },
+          "groundY": 0,
+          "remaining": 0,
+          "heightError": 0
+        },
+        {
+          "expected": "Low continuous paving base",
+          "hit": "Low continuous paving base",
+          "grounded": true,
+          "position": {
+            "x": 6.4507,
+            "y": 0.0541,
+            "z": -34.0282
+          },
+          "groundY": 0.052,
+          "remaining": 0.0568,
+          "heightError": 0
+        },
+        {
+          "expected": "walk_main",
+          "hit": "walk_main",
+          "grounded": true,
+          "position": {
+            "x": 10.1536,
+            "y": 0.0022,
+            "z": -31.9066
+          },
+          "groundY": 0,
+          "remaining": 0.0535,
+          "heightError": 0
+        }
+      ]
+    },
+    "pebbles": {
+      "walkCase": "pebbles",
+      "pass": true,
+      "fault": null,
+      "movement": "MoveContinuously",
+      "jumpInputCount": 0,
+      "blockedFrames": 0,
+      "samples": [
+        {
+          "expected": "walk_main",
+          "hit": "walk_main",
+          "grounded": true,
+          "position": {
+            "x": 10.8339,
+            "y": 0.0021,
+            "z": -30.7621
+          },
+          "groundY": 0,
+          "remaining": 0,
+          "heightError": 0
+        },
+        {
+          "expected": "Stepping stone 3",
+          "hit": "Stepping stone 3",
+          "grounded": true,
+          "position": {
+            "x": 11.9653,
+            "y": 0.0626,
+            "z": -30.6467
+          },
+          "groundY": 0.0602,
+          "remaining": 0.0627,
+          "heightError": 0.0002
+        },
+        {
+          "expected": "Stepping stone 2",
+          "hit": "Stepping stone 2",
+          "grounded": true,
+          "position": {
+            "x": 12.994,
+            "y": 0.0694,
+            "z": -30.5417
+          },
+          "groundY": 0.0673,
+          "remaining": 0.102,
+          "heightError": 0
+        },
+        {
+          "expected": "Stepping stone 1",
+          "hit": "Stepping stone 1",
+          "grounded": true,
+          "position": {
+            "x": 13.6272,
+            "y": 0.0606,
+            "z": -29.5709
+          },
+          "groundY": 0.0584,
+          "remaining": 0.0572,
+          "heightError": 0
+        },
+        {
+          "expected": "walk_main",
+          "hit": "walk_main",
+          "grounded": true,
+          "position": {
+            "x": 14.204,
+            "y": 0.0021,
+            "z": -28.5454
+          },
+          "groundY": 0,
+          "remaining": 0.0804,
+          "heightError": 0
+        }
+      ]
+    },
+    "terrace": {
+      "walkCase": "terrace",
+      "pass": true,
+      "fault": null,
+      "movement": "MoveContinuously",
+      "jumpInputCount": 0,
+      "blockedFrames": 0,
+      "samples": [
+        {
+          "expected": "walk_main",
+          "hit": "walk_main",
+          "grounded": true,
+          "position": {
+            "x": 16.98,
+            "y": 0.0022,
+            "z": -27.95
+          },
+          "groundY": 0,
+          "remaining": 0,
+          "heightError": 0
+        },
+        {
+          "expected": "Lower peach terrace",
+          "hit": "Lower peach terrace",
+          "grounded": true,
+          "position": {
+            "x": 17.9782,
+            "y": 0.1511,
+            "z": -27.3986
+          },
+          "groundY": 0.149,
+          "remaining": 0.0592,
+          "heightError": 0
+        },
+        {
+          "expected": "Upper mint terrace",
+          "hit": "Upper mint terrace",
+          "grounded": true,
+          "position": {
+            "x": 19.4886,
+            "y": 0.3011,
+            "z": -26.5543
+          },
+          "groundY": 0.299,
+          "remaining": 0.0703,
+          "heightError": 0
+        },
+        {
+          "expected": "Upper mint terrace",
+          "hit": "Upper mint terrace",
+          "grounded": true,
+          "position": {
+            "x": 20.948,
+            "y": 0.3011,
+            "z": -25.7294
+          },
+          "groundY": 0.299,
+          "remaining": 0.0598,
+          "heightError": 0
+        },
+        {
+          "expected": "Lower peach terrace",
+          "hit": "Lower peach terrace",
+          "grounded": true,
+          "position": {
+            "x": 23.8786,
+            "y": 0.1511,
+            "z": -24.0814
+          },
+          "groundY": 0.149,
+          "remaining": 0.1048,
+          "heightError": 0
+        },
+        {
+          "expected": "walk_main",
+          "hit": "walk_main",
+          "grounded": true,
+          "position": {
+            "x": 24.9464,
+            "y": 0.0021,
+            "z": -23.4907
+          },
+          "groundY": 0,
+          "remaining": 0.0841,
+          "heightError": 0
+        }
+      ]
+    }
+  },
+  "reopened_scene_verified": {
+    "models": 8,
+    "walk_colliders": 6
+  }
+}

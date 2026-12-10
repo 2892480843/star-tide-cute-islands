@@ -1,0 +1,342 @@
+{
+  "world": "星潮萌岛奇幻浮空大世界",
+  "world_id": "12815278255874",
+  "pass": "G1",
+  "date": "2026-12-10",
+  "test_platform": "macOS arm64 · 造世界编辑器本地预览",
+  "capacity": {
+    "latest_editor_reading": 3787,
+    "at_g1_save": 3890,
+    "limit": 5000,
+    "g1_ceiling": 4300,
+    "latest_percent": 75.74
+  },
+  "save": {
+    "operationId": "3c1764457e485f22d806d1278f9273b942e8bca55d4e52510e666d455cce05ab",
+    "status": "committed",
+    "hasUnsavedChanges": false
+  },
+  "verified_scene_roots": {
+    "星潮萌岛 · G1 云岩台地与星河云海": -1811539667,
+    "星潮萌岛 · G1 观星祭坛柔坡接阶": -1881946044
+  },
+  "edge_segments_by_island": {
+    "east": 18,
+    "main": 21,
+    "north": 18,
+    "south": 16,
+    "west": 17,
+    "carnival": 15,
+    "pet_farm": 16
+  },
+  "cloud_mats": 24,
+  "new_north_amber_point_lights": 3,
+  "terrain_landmark_rise_m": {
+    "cloud_gate": 0.66,
+    "plaza_star_cat_fountain": 0.72,
+    "carnival_floor_piano": 0.66,
+    "farm_dessert_house": 0.7,
+    "stargazing_altar": 0.64
+  },
+  "terrain_kit_walk_colliders": {
+    "星月奶油拼花广场地台": [],
+    "童话卵石步道砖": [],
+    "童话双层蛋糕圆台": [
+      "Lower peach terrace",
+      "Upper mint terrace"
+    ]
+  },
+  "movement": "DouyinActor.MoveContinuously",
+  "walk_checks": {
+    "棉花云牌坊": {
+      "pass": true,
+      "case": "g1_walk_gate",
+      "fault": null,
+      "floor": 0,
+      "deck": 0.6599999666213989,
+      "startFeet": {
+        "x": 0,
+        "y": 0.002150028944015503,
+        "z": -30.899999618530273
+      },
+      "finalFeet": {
+        "x": 0,
+        "y": 0.662149965763092,
+        "z": -25.307655334472656
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "中心星猫喷泉": {
+      "pass": true,
+      "case": "g1_walk_fountain",
+      "fault": null,
+      "floor": 0,
+      "deck": 0.7200000286102295,
+      "startFeet": {
+        "x": 10,
+        "y": 0.0021499991416931152,
+        "z": 19
+      },
+      "finalFeet": {
+        "x": 10,
+        "y": 0.7221498489379883,
+        "z": 22.864728927612305
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "星光大钢琴": {
+      "pass": true,
+      "case": "g1_walk_piano",
+      "fault": null,
+      "floor": 24,
+      "deck": 24.65999984741211,
+      "startFeet": {
+        "x": 118,
+        "y": 24.00214958190918,
+        "z": -130.5
+      },
+      "finalFeet": {
+        "x": 118,
+        "y": 24.66214942932129,
+        "z": -127.23059844970703
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "猫猫甜品屋": {
+      "pass": true,
+      "case": "g1_walk_dessert",
+      "fault": null,
+      "floor": -4,
+      "deck": -3.3000001907348633,
+      "startFeet": {
+        "x": -135,
+        "y": -3.997850179672241,
+        "z": 147.60000610351562
+      },
+      "finalFeet": {
+        "x": -135,
+        "y": -3.2978501319885254,
+        "z": 152.14968872070312
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "观星祭坛上坡": {
+      "pass": true,
+      "case": "星潮萌岛 · G1 观星祭坛柔坡接阶",
+      "fault": null,
+      "floor": 32,
+      "deck": 33.49771499633789,
+      "startFeet": {
+        "x": 19,
+        "y": 32.01956558227539,
+        "z": -137
+      },
+      "finalFeet": {
+        "x": 19,
+        "y": 33.49972152709961,
+        "z": -141.72528076171875
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "观星祭坛下坡": {
+      "pass": true,
+      "case": "walk_north",
+      "fault": null,
+      "floor": 33.49771499633789,
+      "deck": 32,
+      "startFeet": {
+        "x": 19,
+        "y": 33.4998664855957,
+        "z": -141.75
+      },
+      "finalFeet": {
+        "x": 19,
+        "y": 32.00215148925781,
+        "z": -136.62994384765625
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "拼花广场通过": {
+      "pass": true,
+      "case": "walk_main",
+      "fault": null,
+      "floor": 0,
+      "deck": 0,
+      "startFeet": {
+        "x": 2.799999952316284,
+        "y": 0.0021499693393707275,
+        "z": -36.119998931884766
+      },
+      "finalFeet": {
+        "x": 10.126956939697266,
+        "y": 0.0021499693393707275,
+        "z": -31.921850204467773
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "卵石步道通过": {
+      "pass": true,
+      "case": "walk_main",
+      "fault": null,
+      "floor": 0,
+      "deck": 0,
+      "startFeet": {
+        "x": 10.800000190734863,
+        "y": 0.0021499693393707275,
+        "z": -30.799999237060547
+      },
+      "finalFeet": {
+        "x": 14.125663757324219,
+        "y": 0.0021499693393707275,
+        "z": -28.599193572998047
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    }
+  },
+  "altar_ramp_raycast": [
+    [
+      -137,
+      [
+        [
+          "星潮萌岛 · G1 观星祭坛柔坡接阶",
+          32.016
+        ],
+        [
+          "walk_north",
+          32
+        ]
+      ]
+    ],
+    [
+      -138,
+      [
+        [
+          "g1_walk_altar",
+          32.1732
+        ],
+        [
+          "星潮萌岛 · G1 观星祭坛柔坡接阶",
+          32.2351
+        ],
+        [
+          "walk_north",
+          32
+        ]
+      ]
+    ],
+    [
+      -139,
+      [
+        [
+          "g1_walk_altar",
+          32.3217
+        ],
+        [
+          "星潮萌岛 · G1 观星祭坛柔坡接阶",
+          32.6568
+        ],
+        [
+          "walk_north",
+          32
+        ]
+      ]
+    ],
+    [
+      -139.5,
+      [
+        [
+          "Step_1",
+          32.8847
+        ],
+        [
+          "g1_walk_altar",
+          32.4259
+        ],
+        [
+          "星潮萌岛 · G1 观星祭坛柔坡接阶",
+          32.904
+        ],
+        [
+          "walk_north",
+          32
+        ]
+      ]
+    ],
+    [
+      -140.48,
+      [
+        [
+          "Step_1",
+          32.92
+        ],
+        [
+          "Step_2",
+          33.2
+        ],
+        [
+          "g1_walk_altar",
+          32.64
+        ],
+        [
+          "星潮萌岛 · G1 观星祭坛柔坡接阶",
+          33.279
+        ],
+        [
+          "walk_north",
+          32
+        ]
+      ]
+    ],
+    [
+      -141.75,
+      [
+        [
+          "Step_3",
+          33.48
+        ],
+        [
+          "Step_1",
+          32.92
+        ],
+        [
+          "Step_2",
+          33.2
+        ],
+        [
+          "g1_walk_altar",
+          32.64
+        ],
+        [
+          "星潮萌岛 · G1 观星祭坛柔坡接阶",
+          33.4977
+        ],
+        [
+          "walk_north",
+          32
+        ]
+      ]
+    ]
+  ],
+  "piano_plays_on_walk_in": {
+    "before": 0,
+    "after": 1
+  },
+  "temporary_runtime_hooks": [],
+  "scope_note": "G1 修改限于场景美术、碰撞、挂点坐标和资产清单。最新容量包含同一草稿的并行更新。"
+}

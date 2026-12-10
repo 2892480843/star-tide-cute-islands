@@ -1,0 +1,32 @@
+[
+  {
+    "file": "startrail_start_finish_arch.glb",
+    "title": "星轨起点终点拱门",
+    "triangles": 10484,
+    "triangle_limit": 12000
+  },
+  {
+    "file": "starlight_lap_board.glb",
+    "title": "星光圈速排行榜大屏",
+    "triangles": 3274,
+    "triangle_limit": 4000
+  },
+  {
+    "file": "startrail_boost_lane.glb",
+    "title": "星轨加速光带与护栏",
+    "triangles": 3676,
+    "triangle_limit": 4000
+  },
+  {
+    "file": "star_cloud_whale.glb",
+    "title": "星光云鲸",
+    "triangles": 7964,
+    "triangle_limit": 8000
+  },
+  {
+    "file": "starlight_kite.glb",
+    "title": "星光飞鸢",
+    "triangles": 5964,
+    "triangle_limit": 6000
+  }
+]

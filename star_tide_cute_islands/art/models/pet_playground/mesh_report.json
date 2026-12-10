@@ -1,0 +1,57 @@
+[
+  {
+    "file": "cloud_cushion.glb",
+    "name": "蜜桃粉云朵软垫",
+    "triangles": 1180,
+    "limit": 5000,
+    "blender_width_depth_height_m": [
+      2.6798,
+      1.4516,
+      0.71
+    ]
+  },
+  {
+    "file": "star_cat_tree.glb",
+    "name": "焦糖木星星猫爬架",
+    "triangles": 1740,
+    "limit": 5000,
+    "blender_width_depth_height_m": [
+      1.985,
+      1.5244,
+      2.41
+    ]
+  },
+  {
+    "file": "gold_bell_yarn_01.glb",
+    "name": "蜜金铃铛毛线球",
+    "triangles": 646,
+    "limit": 5000,
+    "blender_width_depth_height_m": [
+      0.5781,
+      0.6222,
+      0.5735
+    ]
+  },
+  {
+    "file": "gold_bell_yarn_02.glb",
+    "name": "奶金铃铛毛线球",
+    "triangles": 646,
+    "limit": 5000,
+    "blender_width_depth_height_m": [
+      0.5008,
+      0.5495,
+      0.4969
+    ]
+  },
+  {
+    "file": "pet_playground.glb",
+    "name": "萌宠乐园摆件全套",
+    "triangles": 4212,
+    "limit": 5000,
+    "blender_width_depth_height_m": [
+      4.8033,
+      2.5133,
+      2.41
+    ]
+  }
+]

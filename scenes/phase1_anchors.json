@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "model": "phase1_whitebox.glb",
+  "coordinate_system": {
+    "up": "y",
+    "unit": "meter",
+    "editor_to_gltf": "x,y,-z"
+  },
+  "fall_below_y": -8,
+  "walkable_radius_from_spawn_m": 119.6,
+  "triangle_count": 4028,
+  "surfaces": [
+    {
+      "depth": 16,
+      "id": "main_south",
+      "island": "main",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -34
+      },
+      "thickness": 2,
+      "width": 18
+    },
+    {
+      "depth": 30,
+      "id": "lantern_bridge",
+      "island": "main",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -11
+      },
+      "thickness": 1,
+      "width": 7
+    },
+    {
+      "depth": 18,
+      "id": "main_plaza",
+      "island": "main",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 13
+      },
+      "thickness": 3,
+      "width": 30
+    },
+    {
+      "depth": 16,
+      "id": "workshop_deck",
+      "island": "main",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": 10
+      },
+      "thickness": 2,
+      "width": 18
+    },
+    {
+      "depth": 16,
+      "id": "wish_deck",
+      "island": "main",
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": 10
+      },
+      "thickness": 2,
+      "width": 18
+    },
+    {
+      "depth": 7,
+      "id": "east_bridge",
+      "island": "main",
+      "position": {
+        "x": 42,
+        "y": 0,
+        "z": 10
+      },
+      "thickness": 0.5,
+      "width": 18
+    },
+    {
+      "depth": 7,
+      "id": "west_bridge",
+      "island": "main",
+      "position": {
+        "x": -41.5,
+        "y": 0,
+        "z": 10
+      },
+      "thickness": 0.5,
+      "width": 17
+    },
+    {
+      "depth": 40,
+      "end_y": 18,
+      "id": "altar_ramp",
+      "island": "main",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 22
+      },
+      "thickness": 1,
+      "width": 7
+    },
+    {
+      "depth": 24,
+      "id": "altar_deck",
+      "island": "main",
+      "position": {
+        "x": 0,
+        "y": 18,
+        "z": 74
+      },
+      "thickness": 2,
+      "width": 24
+    },
+    {
+      "depth": 22,
+      "id": "east_base",
+      "island": "east",
+      "position": {
+        "x": 60,
+        "y": 0,
+        "z": 7
+      },
+      "thickness": 3,
+      "width": 18
+    },
+    {
+      "depth": 9,
+      "id": "east_tier_01",
+      "island": "east",
+      "position": {
+        "x": 72.5,
+        "y": 2,
+        "z": 7
+      },
+      "thickness": 2,
+      "width": 5
+    },
+    {
+      "depth": 9,
+      "id": "east_tier_02",
+      "island": "east",
+      "position": {
+        "x": 79.5,
+        "y": 4,
+        "z": 7
+      },
+      "thickness": 2,
+      "width": 5
+    },
+    {
+      "depth": 9,
+      "id": "east_tier_03",
+      "island": "east",
+      "position": {
+        "x": 86.5,
+        "y": 6,
+        "z": 7
+      },
+      "thickness": 2,
+      "width": 5
+    },
+    {
+      "depth": 14,
+      "id": "east_tier_04",
+      "island": "east",
+      "position": {
+        "x": 96,
+        "y": 8,
+        "z": 7
+      },
+      "thickness": 2,
+      "width": 10
+    },
+    {
+      "depth": 24,
+      "id": "west_base",
+      "island": "west",
+      "position": {
+        "x": -64,
+        "y": 0,
+        "z": 8
+      },
+      "thickness": 3,
+      "width": 28
+    },
+    {
+      "depth": 10,
+      "end_y": 4.5,
+      "id": "west_ramp",
+      "island": "west",
+      "position": {
+        "x": -57.5,
+        "y": 0,
+        "z": -3
+      },
+      "thickness": 0.5,
+      "width": 3
+    },
+    {
+      "depth": 11,
+      "id": "west_upper",
+      "island": "west",
+      "position": {
+        "x": -64.5,
+        "y": 4.5,
+        "z": 12.5
+      },
+      "thickness": 0.5,
+      "width": 17
+    },
+    {
+      "depth": 3,
+      "id": "west_balcony",
+      "island": "west",
+      "position": {
+        "x": -68.5,
+        "y": 4.5,
+        "z": 19.5
+      },
+      "thickness": 0.5,
+      "width": 9
+    }
+  ],
+  "anchors": {
+    "altar": {
+      "collider": "none",
+      "zone_id": "zone_07",
+      "surface_id": "altar_deck",
+      "editor_position_m": [
+        0,
+        18,
+        74
+      ],
+      "gltf_position_m": [
+        0,
+        18,
+        -74
+      ]
+    },
+    "altar_slot_celadon_bell": {
+      "collider": "none",
+      "zone_id": "zone_07",
+      "surface_id": "altar_deck",
+      "editor_position_m": [
+        4,
+        18,
+        77
+      ],
+      "gltf_position_m": [
+        4,
+        18,
+        -77
+      ]
+    },
+    "altar_slot_cloud_kite": {
+      "collider": "none",
+      "zone_id": "zone_07",
+      "surface_id": "altar_deck",
+      "editor_position_m": [
+        0,
+        18,
+        79
+      ],
+      "gltf_position_m": [
+        0,
+        18,
+        -79
+      ]
+    },
+    "altar_slot_sky_lantern": {
+      "collider": "none",
+      "zone_id": "zone_07",
+      "surface_id": "altar_deck",
+      "editor_position_m": [
+        -4,
+        18,
+        77
+      ],
+      "gltf_position_m": [
+        -4,
+        18,
+        -77
+      ]
+    },
+    "chime_amber": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_base",
+      "editor_position_m": [
+        -68.5,
+        0,
+        5
+      ],
+      "gltf_position_m": [
+        -68.5,
+        0,
+        -5
+      ]
+    },
+    "chime_blue": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_base",
+      "editor_position_m": [
+        -60.5,
+        0,
+        5
+      ],
+      "gltf_position_m": [
+        -60.5,
+        0,
+        -5
+      ]
+    },
+    "chime_cyan": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_base",
+      "editor_position_m": [
+        -64.5,
+        0,
+        5
+      ],
+      "gltf_position_m": [
+        -64.5,
+        0,
+        -5
+      ]
+    },
+    "cloud_arch": {
+      "collider": "none",
+      "zone_id": "zone_01",
+      "surface_id": "main_south",
+      "editor_position_m": [
+        0,
+        0,
+        -30
+      ],
+      "gltf_position_m": [
+        0,
+        0,
+        30
+      ]
+    },
+    "collect_01": {
+      "collider": "none",
+      "zone_id": "zone_02",
+      "surface_id": "lantern_bridge",
+      "editor_position_m": [
+        -2.5,
+        0,
+        -25
+      ],
+      "gltf_position_m": [
+        -2.5,
+        0,
+        25
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_02": {
+      "collider": "none",
+      "zone_id": "zone_02",
+      "surface_id": "lantern_bridge",
+      "editor_position_m": [
+        2.5,
+        0,
+        -21.5
+      ],
+      "gltf_position_m": [
+        2.5,
+        0,
+        21.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_03": {
+      "collider": "none",
+      "zone_id": "zone_02",
+      "surface_id": "lantern_bridge",
+      "editor_position_m": [
+        -2.5,
+        0,
+        -17.5
+      ],
+      "gltf_position_m": [
+        -2.5,
+        0,
+        17.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_04": {
+      "collider": "none",
+      "zone_id": "zone_02",
+      "surface_id": "lantern_bridge",
+      "editor_position_m": [
+        2.5,
+        0,
+        -7.5
+      ],
+      "gltf_position_m": [
+        2.5,
+        0,
+        7.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_05": {
+      "collider": "none",
+      "zone_id": "zone_02",
+      "surface_id": "lantern_bridge",
+      "editor_position_m": [
+        -2.5,
+        0,
+        -3
+      ],
+      "gltf_position_m": [
+        -2.5,
+        0,
+        3
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_06": {
+      "collider": "none",
+      "zone_id": "zone_02",
+      "surface_id": "lantern_bridge",
+      "editor_position_m": [
+        2.5,
+        0,
+        1
+      ],
+      "gltf_position_m": [
+        2.5,
+        0,
+        -1
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_07": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_base",
+      "editor_position_m": [
+        56,
+        0,
+        5
+      ],
+      "gltf_position_m": [
+        56,
+        0,
+        -5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_08": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_base",
+      "editor_position_m": [
+        59,
+        0,
+        11
+      ],
+      "gltf_position_m": [
+        59,
+        0,
+        -11
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_09": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_01",
+      "editor_position_m": [
+        72,
+        2,
+        4.5
+      ],
+      "gltf_position_m": [
+        72,
+        2,
+        -4.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_10": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_01",
+      "editor_position_m": [
+        73,
+        2,
+        9.5
+      ],
+      "gltf_position_m": [
+        73,
+        2,
+        -9.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_11": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_02",
+      "editor_position_m": [
+        79,
+        4,
+        4.5
+      ],
+      "gltf_position_m": [
+        79,
+        4,
+        -4.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_12": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_02",
+      "editor_position_m": [
+        80,
+        4,
+        9.5
+      ],
+      "gltf_position_m": [
+        80,
+        4,
+        -9.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_13": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_03",
+      "editor_position_m": [
+        86,
+        6,
+        4.5
+      ],
+      "gltf_position_m": [
+        86,
+        6,
+        -4.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_14": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_03",
+      "editor_position_m": [
+        87,
+        6,
+        9.5
+      ],
+      "gltf_position_m": [
+        87,
+        6,
+        -9.5
+      ],
+      "item_id": "mat_starsand"
+    },
+    "collect_15": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_04",
+      "editor_position_m": [
+        96,
+        8,
+        10
+      ],
+      "gltf_position_m": [
+        96,
+        8,
+        -10
+      ],
+      "item_id": "mat_cloud_feather"
+    },
+    "collect_16": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_04",
+      "editor_position_m": [
+        98,
+        8,
+        5
+      ],
+      "gltf_position_m": [
+        98,
+        8,
+        -5
+      ],
+      "item_id": "mat_cloud_feather"
+    },
+    "collect_17": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_base",
+      "editor_position_m": [
+        -71,
+        0,
+        8
+      ],
+      "gltf_position_m": [
+        -71,
+        0,
+        -8
+      ],
+      "item_id": "mat_celadon_shard"
+    },
+    "collect_18": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_base",
+      "editor_position_m": [
+        -74,
+        0,
+        14
+      ],
+      "gltf_position_m": [
+        -74,
+        0,
+        -14
+      ],
+      "item_id": "mat_celadon_shard"
+    },
+    "lotus_landing_01": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_01",
+      "editor_position_m": [
+        72,
+        2,
+        7
+      ],
+      "gltf_position_m": [
+        72,
+        2,
+        -7
+      ]
+    },
+    "lotus_landing_02": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_02",
+      "editor_position_m": [
+        79,
+        4,
+        7
+      ],
+      "gltf_position_m": [
+        79,
+        4,
+        -7
+      ]
+    },
+    "lotus_landing_03": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_03",
+      "editor_position_m": [
+        86,
+        6,
+        7
+      ],
+      "gltf_position_m": [
+        86,
+        6,
+        -7
+      ]
+    },
+    "lotus_landing_04": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_04",
+      "editor_position_m": [
+        94,
+        8,
+        7
+      ],
+      "gltf_position_m": [
+        94,
+        8,
+        -7
+      ]
+    },
+    "lotus_pad_01": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_base",
+      "editor_position_m": [
+        66,
+        0,
+        7
+      ],
+      "gltf_position_m": [
+        66,
+        0,
+        -7
+      ]
+    },
+    "lotus_pad_02": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_01",
+      "editor_position_m": [
+        73,
+        2,
+        7
+      ],
+      "gltf_position_m": [
+        73,
+        2,
+        -7
+      ]
+    },
+    "lotus_pad_03": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_02",
+      "editor_position_m": [
+        80,
+        4,
+        7
+      ],
+      "gltf_position_m": [
+        80,
+        4,
+        -7
+      ]
+    },
+    "lotus_pad_04": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_03",
+      "editor_position_m": [
+        87,
+        6,
+        7
+      ],
+      "gltf_position_m": [
+        87,
+        6,
+        -7
+      ]
+    },
+    "moon_gate": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_upper",
+      "editor_position_m": [
+        -68.5,
+        4.5,
+        17.5
+      ],
+      "gltf_position_m": [
+        -68.5,
+        4.5,
+        -17.5
+      ]
+    },
+    "spawn": {
+      "collider": "none",
+      "zone_id": "zone_01",
+      "surface_id": "main_south",
+      "editor_position_m": [
+        0,
+        0,
+        -33
+      ],
+      "gltf_position_m": [
+        0,
+        0,
+        33
+      ],
+      "editor_yaw_degrees": 0
+    },
+    "spot_01": {
+      "collider": "none",
+      "zone_id": "zone_02",
+      "surface_id": "lantern_bridge",
+      "editor_position_m": [
+        0,
+        0,
+        -11
+      ],
+      "gltf_position_m": [
+        0,
+        0,
+        11
+      ],
+      "editor_look_at_m": [
+        0,
+        12,
+        74
+      ]
+    },
+    "spot_02": {
+      "collider": "none",
+      "zone_id": "zone_04",
+      "surface_id": "wish_deck",
+      "editor_position_m": [
+        28,
+        0,
+        15
+      ],
+      "gltf_position_m": [
+        28,
+        0,
+        -15
+      ],
+      "editor_look_at_m": [
+        38,
+        8,
+        20
+      ]
+    },
+    "spot_03": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_balcony",
+      "editor_position_m": [
+        -68.5,
+        4.5,
+        19.5
+      ],
+      "gltf_position_m": [
+        -68.5,
+        4.5,
+        -19.5
+      ],
+      "editor_look_at_m": [
+        -68.5,
+        7,
+        17.5
+      ]
+    },
+    "spot_04": {
+      "collider": "none",
+      "zone_id": "zone_07",
+      "surface_id": "altar_deck",
+      "editor_position_m": [
+        0,
+        18,
+        71
+      ],
+      "gltf_position_m": [
+        0,
+        18,
+        -71
+      ],
+      "editor_look_at_m": [
+        0,
+        0,
+        13
+      ]
+    },
+    "west_chest": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_upper",
+      "editor_position_m": [
+        -64,
+        4.5,
+        15
+      ],
+      "gltf_position_m": [
+        -64,
+        4.5,
+        -15
+      ]
+    },
+    "west_light_gate": {
+      "collider": "none",
+      "zone_id": "zone_06",
+      "surface_id": "west_upper",
+      "editor_position_m": [
+        -64,
+        4.5,
+        12
+      ],
+      "gltf_position_m": [
+        -64,
+        4.5,
+        -12
+      ]
+    },
+    "wish_launch": {
+      "collider": "none",
+      "zone_id": "zone_04",
+      "surface_id": "wish_deck",
+      "editor_position_m": [
+        25,
+        0,
+        10
+      ],
+      "gltf_position_m": [
+        25,
+        0,
+        -10
+      ]
+    },
+    "workshop_furnace": {
+      "collider": "none",
+      "zone_id": "zone_03",
+      "surface_id": "workshop_deck",
+      "editor_position_m": [
+        -24,
+        0,
+        10
+      ],
+      "gltf_position_m": [
+        -24,
+        0,
+        -10
+      ]
+    },
+    "zip_end": {
+      "collider": "none",
+      "zone_id": "zone_04",
+      "surface_id": "wish_deck",
+      "editor_position_m": [
+        20,
+        0,
+        15
+      ],
+      "gltf_position_m": [
+        20,
+        0,
+        -15
+      ]
+    },
+    "zip_start": {
+      "collider": "none",
+      "zone_id": "zone_05",
+      "surface_id": "east_tier_04",
+      "editor_position_m": [
+        99,
+        8,
+        11
+      ],
+      "gltf_position_m": [
+        99,
+        8,
+        -11
+      ]
+    }
+  }
+}

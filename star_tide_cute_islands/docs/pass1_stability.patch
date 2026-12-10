@@ -1,0 +1,828 @@
+diff --git a/runtime/cat_bell_puzzle.lua b/runtime/cat_bell_puzzle.lua
+--- a/runtime/cat_bell_puzzle.lua
++++ b/runtime/cat_bell_puzzle.lua
+@@ -169,6 +169,31 @@
+     ball.vx, ball.vz = 0, 0
+ end
+ 
++local function reset_ball(ball)
++    ball.node.position, ball.node.rotation = ball.spawn, ball.rotation
++    ball.vx, ball.vz = 0, 0
++end
++
++local function in_garden(p, garden)
++    return p and p.z > garden.z + .6 and p.z < garden.z + 15.8
++        and math.abs(p.x - garden.x) < 5.34 and math.abs(p.y - garden.y) < 1.25
++end
++
++function Runtime:can_reset(actor)
++    return self.state and self.state.gate and not self.state.bridge and actor and actor.isLocal
++        and in_garden(actor.position, self.garden) and actor:CanMove()
++end
++
++function Runtime:reset_balls(actor, now)
++    if not self:can_reset(actor) then return false end
++    for _, ball in ipairs(self.balls) do
++        if not ball.plate then reset_ball(ball) end
++    end
++    self.previous = nil
++    self.access.notice("星光球已复位", now)
++    return true
++end
++
+ function Runtime:restore(profile)
+     self.profile, self.state = profile, Puzzle.restore(profile)
+     self.error_at, self.open_at, self.bridge_at, self.lid_at = nil, nil, nil, nil
+@@ -176,9 +201,8 @@
+     self.previous, self.near_bell, self.near_order, self.hinted_garden = nil, nil, false, false
+     for _, bell in ipairs(self.bells) do bell.hit = nil end
+     for i, ball in ipairs(self.balls) do
+-        local p = ball.spawn
+-        ball.node.position, ball.node.rotation = p, ball.rotation
+-        ball.vx, ball.vz, ball.plate = 0, 0, nil
++        reset_ball(ball)
++        ball.plate = nil
+         if self.state.bridge then
+             ball.plate = i
+             self:place_ball(ball, self.plates[i].point)
+@@ -211,6 +235,10 @@
+     local ball = self.balls[index]
+     if ball.plate then return end
+     local p, garden = ball.node.position, self.garden
++    if p.y < ball.spawn.y - 2 then
++        reset_ball(ball)
++        return
++    end
+     local ox, oz = p.x - player.x, p.z - player.z
+     local distance = math.sqrt(ox*ox + oz*oz)
+     local speed = math.sqrt(dx*dx + dz*dz)
+@@ -371,9 +399,7 @@
+     end
+     self.near_order = near_order
+     if self.state.gate and not self.state.bridge then
+-        local garden = self.garden
+-        if p.z > garden.z + .6 and p.z < garden.z + 15.8
+-            and math.abs(p.x-garden.x) < 5.34 and math.abs(p.y-garden.y) < 1.25 then
++        if in_garden(p, self.garden) then
+             if not self.hinted_garden then
+                 self.hinted_garden = true
+                 self.access.notice("把两颗星球推上星星压板", now)
+diff --git a/runtime/lantern_workshop.lua b/runtime/lantern_workshop.lua
+--- a/runtime/lantern_workshop.lua
++++ b/runtime/lantern_workshop.lua
+@@ -276,6 +276,11 @@
+             tap=function(time) guarded(tap,time) end,
+             exit=function(time) guarded(leave,time) end,
+             auxiliary=function(id,time) guarded(auxiliary,id,time) end,
++            reset_balls=function(now)
++                if cat_bell and not disabled and not control then
++                    guarded(cat_bell.reset_balls,cat_bell,Actors.GetLocalActor(),now)
++                end
++            end,
+         })
+         profile_wait_until=clock()+3
+         focus=U.Application.isFocused
+@@ -426,6 +431,7 @@
+         if eligible then update_pickups(actor,now) end
+         local near=eligible and distance_squared(actor.position,workshop.position)<=rules.radius^2
+         view:prompt_at_forge(near,PlayerState.quantity(profile,"mat_starsand"))
++        view:prompt_at_ball_reset(eligible and cat_bell and cat_bell:can_reset(actor))
+     end
+     flush(now)
+ end
+diff --git a/runtime/lantern_workshop_ui.lua b/runtime/lantern_workshop_ui.lua
+--- a/runtime/lantern_workshop_ui.lua
++++ b/runtime/lantern_workshop_ui.lua
+@@ -139,6 +139,8 @@
+     self.text_texture=Atlas.texture(glyphs,"star_cute_craft_characters")
+     self.prompt=self:button(root,"start_workshop",peach,actions.begin)
+     self.prompt.root:SetActive(false)
++    self.ball_reset=self:button(root,"reset_star_ball",gold,actions.reset_balls)
++    self.ball_reset.root:SetActive(false)
+     local backdrop=image(root,"craft_notice",panel_color,self.pill)
+     self.notice={root=backdrop,label=label(backdrop,"label"),deadline=0}
+     backdrop:SetActive(false)
+@@ -155,6 +157,17 @@
+     local h=hud.touch_target_px
+     place(prompt.root,s.center-w/2,s.bottom-h-16,w,h)
+     self:text(prompt.label,string.format("开始炼灯  星砂 %d/%d",count,rules.cost),8,0,w-16,h,24,dark)
++end
++
++function View:prompt_at_ball_reset(visible)
++    local s=visible and screen() or nil
++    local button=self.ball_reset
++    local show=s~=nil and not self.panel
++    button.root:SetActive(show)
++    if not show then return end
++    local w,h=math.min(s.lane-8,228),hud.touch_target_px
++    place(button.root,s.center-w/2,s.bottom-h-16,w,h)
++    self:text(button.label,"星光球复位",8,0,w-16,h,24,dark)
+ end
+ 
+ function View:notify(value,now)
+diff --git a/runtime/star_trail_ferris.lua b/runtime/star_trail_ferris.lua
+--- a/runtime/star_trail_ferris.lua
++++ b/runtime/star_trail_ferris.lua
+@@ -124,17 +124,19 @@
+     if not ok then stop_photo() end
+ end
+ 
+-local function disembark()
++local function disembark(actor_departed)
+     local trip = ride
+     if not trip then return end
+     stop_photo()
+     ride = nil
+-    trip.cabin.controller.ReleaseSeat(trip.actor)
++    if trip.sourceCamera and trip.sourceWasOn then
++        pcall(function() trip.sourceCamera.enabled = true end)
++    end
+     if trip.cameraObject then
+-        trip.cameraObject:SetActive(false)
+-        U.Object.Destroy(trip.cameraObject)
+-    end
+-    if trip.sourceCamera and trip.sourceWasOn then trip.sourceCamera.enabled = true end
++        pcall(function() trip.cameraObject:SetActive(false) end)
++        pcall(function() U.Object.Destroy(trip.cameraObject) end)
++    end
++    pcall(function() trip.cabin.controller.ReleaseSeat(trip.actor, actor_departed == true) end)
+ end
+ 
+ local function can_board(actor)
+@@ -234,17 +236,23 @@
+ 
+ function Start()
+     model = self.transform
+-    rotor = assert(model:Find("Rotor"), "Ferris rotor missing")
+-    dock = assert(model:Find("BoardingPoint"), "Ferris boarding point missing")
+-    aim = assert(model:Find("PanoramaTarget"), "Ferris panorama target missing")
++    local wheel = model:Find("Rotor")
++    dock = model:Find("BoardingPoint")
++    aim = model:Find("PanoramaTarget")
++    if not wheel or not dock or not aim then return end
++    rotor = wheel
+     restRotation = rotor.localRotation
+     startedAt, phaseAtStart = U.Time.unscaledTime, 0
+     local ok, stamp = pcall(CS.DouyinUtility.GetServerUnixTime)
+     if ok and tonumber(stamp) and tonumber(stamp) > 0 then phaseAtStart = tonumber(stamp) % period end
+     for i = 1, 8 do
+-        local node = assert(model:Find(string.format("Cabin_%02d", i)), "Ferris cabin missing")
+-        cabins[i] = { transform = node, radial = node.localPosition - rotor.localPosition,
+-            seat = assert(node:Find("Seat")), lookout = assert(node:Find("Lookout")) }
++        local node = model:Find(string.format("Cabin_%02d", i))
++        local seat = node and node:Find("Seat")
++        local lookout = node and node:Find("Lookout")
++        if seat and lookout then
++            cabins[#cabins + 1] = { transform = node, radial = node.localPosition - rotor.localPosition,
++                seat = seat, lookout = lookout }
++        end
+     end
+     make_view()
+ end
+@@ -261,7 +269,7 @@
+     end
+     if ride then
+         if actor ~= ride.actor or not actor.gameObject then
+-            disembark()
++            disembark(true)
+         elseif not ride.cabin.controller.IsPassenger(actor) then
+             if ride.camera or now >= ride.deadline then disembark() end
+         elseif not ride.camera then
+@@ -276,7 +284,11 @@
+ end
+ 
+ function LateUpdate()
+-    if ride and ride.camera then update_camera() end
++    if ride and ride.camera and not pcall(update_camera) then disembark() end
++end
++
++function OnActorDespawned(actor)
++    if ride and ride.actor == actor then disembark(true) end
+ end
+ 
+ function OnApplicationPause(pause)
+diff --git a/runtime/star_trail_ferris_seat.lua b/runtime/star_trail_ferris_seat.lua
+--- a/runtime/star_trail_ferris_seat.lua
++++ b/runtime/star_trail_ferris_seat.lua
+@@ -5,12 +5,13 @@
+ local seat, boarding, requested, passenger
+ 
+ function Start()
+-    seat = assert(self.transform:Find("Seat"), "Ferris seat anchor missing")
+-    boarding = assert(self.transform.parent:Find("BoardingPoint"), "Ferris boarding point missing")
++    seat = self.transform:Find("Seat")
++    local parent = self.transform.parent
++    boarding = parent and parent:Find("BoardingPoint")
+ end
+ 
+ function IsAvailable()
+-    return seat ~= nil and passenger == nil and requested == nil
++    return seat ~= nil and boarding ~= nil and passenger == nil and requested == nil
+ end
+ 
+ function IsPassenger(actor)
+@@ -21,8 +22,19 @@
+     if not IsAvailable() or not actor or not actor.isLocal or actor:IsSitting() then return false end
+     requested = actor
+     local ok = pcall(function() actor:SitDown(self.gameObject) end)
+-    if not ok then requested = nil end
++    if not ok then ReleaseSeat(actor) end
+     return ok
++end
++
++local function alive(object)
++    if not object then return false end
++    local ok, dead = pcall(function() return object.Equals and object:Equals(nil) end)
++    return ok and not dead
++end
++
++local function avatar(actor)
++    local ok, object = pcall(function() return actor.gameObject end)
++    if ok and alive(object) then return object end
+ end
+ 
+ local function align(state)
+@@ -38,80 +50,118 @@
+ end
+ 
+ function OnSeatEntered(actor)
+-    if not seat or not actor or not actor.gameObject or passenger then return end
++    local object = avatar(actor)
++    if not object or passenger then return end
+     if actor.isLocal and requested ~= actor then
+-        actor:StandUp(self.gameObject)
++        pcall(function() actor:StandUp(self.gameObject) end)
+         return
+     end
+-    requested = nil
+-    local trans = actor.gameObject.transform
++    if not seat or not boarding then return end
++    local trans = object.transform
+     local state = {
+         actor = actor, parent = trans.parent, scale = trans.localScale, worldScale = trans.lossyScale,
+-        colliders = {},
++        landing = boarding.position, rotation = boarding.rotation,
++        colliders = {}, seated = actor.isLocal,
+     }
+-    passenger = state
+-    local animator = actor.gameObject:GetComponentInChildren(typeof(U.Animator))
+-    if animator and animator.isHuman then state.hips = animator:GetBoneTransform(U.HumanBodyBones.Hips) end
+-    local colliders = actor.gameObject:GetComponents(typeof(U.Collider))
+-    for i = 0, colliders.Length - 1 do
+-        local c = colliders[i]
+-        if c.enabled and not c.isTrigger then
+-            state.colliders[#state.colliders + 1] = c
+-            c.enabled = false
++    requested, passenger = nil, state
++    local ok = pcall(function()
++        local animator = object:GetComponentInChildren(typeof(U.Animator))
++        if animator and animator.isHuman then state.hips = animator:GetBoneTransform(U.HumanBodyBones.Hips) end
++        local colliders = object:GetComponents(typeof(U.Collider))
++        for i = 0, colliders.Length - 1 do
++            local c = colliders[i]
++            if c.enabled and not c.isTrigger then
++                state.colliders[#state.colliders + 1] = c
++                c.enabled = false
++            end
++        end
++        if actor.isLocal then
++            state.locked = true
++            actor:Immobilize(true)
++        end
++        align(state)
++    end)
++    if not ok then ReleaseSeat(actor) end
++end
++
++local function RestorePlayerControl(actor)
++    local state = passenger
++    if not state or state.actor ~= actor or state.restoring then return end
++    state.exiting, state.restoring = true, true
++    local object = avatar(actor)
++    if not object then passenger = nil; return end
++
++    if state.seated then
++        local ok, sitting = pcall(function()
++            if actor:IsSitting() then actor:StandUp(self.gameObject) end
++            return actor:IsSitting()
++        end)
++        if ok and not sitting then state.seated = false end
++    end
++    if not state.detached then
++        state.detached = pcall(function()
++            local trans = object.transform
++            local parent = alive(state.parent) and state.parent or nil
++            trans:SetParent(parent, true)
++            trans.localScale = parent and state.scale or state.worldScale
++        end)
++    end
++    if state.detached and not state.seated and not state.landed and not state.skip_return then
++        state.landed = true
++        pcall(function()
++            if actor.isLocal then
++                actor:Teleport(state.landing, state.rotation)
++            else
++                actor.position, actor.rotation = state.landing, state.rotation
++            end
++        end)
++    end
++    for i = #state.colliders, 1, -1 do
++        local c = state.colliders[i]
++        if not alive(c) or pcall(function() c.enabled = true end) then
++            table.remove(state.colliders, i)
+         end
+     end
+-    if actor.isLocal then
+-        state.locked = true
+-        actor:Immobilize(true)
++    if state.locked and pcall(function() actor:Immobilize(false) end) then state.locked = false end
++    state.restoring = false
++    if state.detached and not state.seated and not state.locked and #state.colliders == 0 then
++        passenger = nil
+     end
+-    align(state)
+-end
+-
+-local function restore(actor)
+-    local state = passenger
+-    if not state or state.actor ~= actor then return end
+-    passenger = nil
+-    if not actor.gameObject then return end
+-    local trans = actor.gameObject.transform
+-    trans:SetParent(state.parent, true)
+-    trans.localScale = state.scale
+-    if actor.isLocal then
+-        actor:Teleport(boarding.position, boarding.rotation)
+-    else
+-        actor.position, actor.rotation = boarding.position, boarding.rotation
+-    end
+-    for _, c in ipairs(state.colliders) do c.enabled = true end
+-    if state.locked then actor:Immobilize(false) end
+ end
+ 
+ function OnSeatExited(actor)
+     if actor == requested then requested = nil end
+-    restore(actor)
++    if IsPassenger(actor) then
++        passenger.seated = false
++        RestorePlayerControl(actor)
++    end
+ end
+ 
+-function ReleaseSeat(actor)
+-    if requested ~= actor and not IsPassenger(actor) then return end
+-    requested = nil
+-    if actor and actor.gameObject and actor.isLocal then
+-        pcall(function() actor:StandUp(self.gameObject) end)
++function ReleaseSeat(actor, skip_return)
++    if IsPassenger(actor) then
++        if skip_return then passenger.skip_return = true end
++        RestorePlayerControl(actor)
++    elseif actor and requested == actor then
++        requested = nil
++        if avatar(actor) then pcall(function() actor:StandUp(self.gameObject) end) end
+     end
+-    restore(actor)
+ end
+ 
+ function LateUpdate()
+     if not passenger then return end
+-    if not passenger.actor.gameObject then passenger = nil; return end
+-    align(passenger)
++    local actor = passenger.actor
++    if not avatar(actor) then passenger = nil; return end
++    if passenger.exiting or not pcall(align, passenger) then RestorePlayerControl(actor) end
+ end
+ 
+ function OnActorDespawned(actor)
+-    if requested == actor then requested = nil end
+-    if IsPassenger(actor) then passenger = nil end
++    ReleaseSeat(actor, true)
+ end
+ 
+ function OnDisable()
+     local actor = passenger and passenger.actor or requested
+     if actor then ReleaseSeat(actor) end
++    if passenger then RestorePlayerControl(actor) end
+ end
+ 
+ function OnDestroy()
+diff --git a/runtime/stargazing_altar.lua b/runtime/stargazing_altar.lua
+--- a/runtime/stargazing_altar.lua
++++ b/runtime/stargazing_altar.lua
+@@ -39,11 +39,16 @@
+     return true
+ end
+ 
++function Altar:release_control()
++    local ok, released = pcall(self.access.release)
++    self.release_pending = not (ok and released == true)
++end
++
+ function Altar:finish(now, unlock)
+     local showing = self.show ~= nil
+     self.show = nil
+     if showing or self.release_pending then
+-        self.release_pending = self.access.release() ~= true
++        self:release_control()
+         self.review:stop()
+         self.scene:stop()
+     end
+@@ -92,19 +97,22 @@
+     local profile, writable = self.access.profile()
+     local local_actor = actor and actor.isLocal
+     local available = local_actor and not interrupted and self.access.available() and actor:CanMove()
+-    if self.release_pending then self.release_pending = self.access.release() ~= true end
++    local position = local_actor and actor.position
++    local nearby = position and near_altar(position, self.root.position)
++    if self.interrupted_actor and (actor ~= self.interrupted_actor or not nearby) then self.interrupted_actor = nil end
++    if self.release_pending then self:release_control() end
+     if self.show then
+         local show = self.show
+-        -- A long frame or temporary focus loss must not restart a running show.
+-        if actor ~= show.actor then
++        if actor ~= show.actor or interrupted then
++            if actor == show.actor and nearby then self.interrupted_actor = actor end
+             self:finish(now, false)
+         elseif now >= show.until_time then
+             self:finish(now, true)
+         elseif show.camera then
+             show.camera = self.review:update(now - show.start, show_rules.review_seconds, self.scene:whale_position())
+         end
+-    elseif profile and available and not self.release_pending and (writable or self.access.preview)
+-        and not profile.mount_unlocked and near_altar(actor.position, self.root.position) and Rules.all_lit(profile) then
++    elseif profile and available and not self.release_pending and not self.interrupted_actor
++        and (writable or self.access.preview) and not profile.mount_unlocked and nearby and Rules.all_lit(profile) then
+         -- Completing the five lights and completing the show are separate saves.
+         self:start(actor, now)
+     end
+@@ -125,7 +133,7 @@
+ end
+ 
+ function Altar:interrupt()
+-    self.flight:suspend()
++    pcall(self.flight.suspend, self.flight)
+     self:finish(0, false)
+ end
+ 
+diff --git a/runtime/wish_lantern_room.lua b/runtime/wish_lantern_room.lua
+--- a/runtime/wish_lantern_room.lua
++++ b/runtime/wish_lantern_room.lua
+@@ -18,8 +18,12 @@
+ 
+ local function clock()
+     local now = U.Time.realtimeSinceStartup
+-    local sample = tonumber(Utility.GetServerUnixTime())
+-    if not sample or sample <= 0 then stamp = nil; return end
++    local ok, raw = pcall(Utility.GetServerUnixTime)
++    local sample = ok and tonumber(raw)
++    if not sample or sample <= 0 then
++        stamp, sampled_at = nil, nil
++        return
++    end
+     if sample ~= stamp then stamp, sampled_at = sample, now end
+     return Room.now(stamp, sampled_at, now)
+ end
+@@ -36,10 +40,12 @@
+     if room_id or now < (room_probe_at or 0) then return room_id end
+     local probe = {}
+     room_probe, room_probe_at = probe, now + 3
+-    DouyinRoomService.GetCurrentRoomInfo(function(info)
+-        if room_probe ~= probe then return end
+-        local id = info and info.roomID
+-        if type(id) == "string" and #id > 0 and #id <= 100 then room_id = id end
++    pcall(function()
++        DouyinRoomService.GetCurrentRoomInfo(function(info)
++            if room_probe ~= probe then return end
++            local id = info and info.roomID
++            if type(id) == "string" and #id > 0 and #id <= 100 then room_id = id end
++        end)
+     end)
+     return room_id
+ end
+@@ -49,6 +55,7 @@
+     station = station or self.transform:Find("world_anchors/wish_station")
+     if not actor or not station then return false end
+     local p, s = actor.position, station.position
++    if not p or not s then return false end
+     return (p.x - s.x)^2 + (p.y - s.y)^2 + (p.z - s.z)^2 <= (Room.rules.radius + 1.25)^2
+ end
+ 
+diff --git a/tests/ferris_restore_spec.lua b/tests/ferris_restore_spec.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/ferris_restore_spec.lua
+@@ -0,0 +1,154 @@
++-- Exercise the editor script's public seat callbacks with a synchronous seat service.
++local function setup(missing_boarding)
++    local function vector(x, y, z) return { x = x, y = y, z = z } end
++    local V = setmetatable({ zero = vector(0, 0, 0) }, { __call = function(_, ...) return vector(...) end })
++    local scale, parent = V(1, 1, 1), {}
++    local seat = { lossyScale = scale }
++    local boarding = { position = V(0, 1, 0), rotation = {} }
++    local collider = { enabled = true, isTrigger = false }
++    local transform = { localScale = scale, lossyScale = scale, parent = parent }
++    function transform:SetParent(next_parent) self.parent = next_parent end
++    local actor = { isLocal = true, sitting = false, locked = false, returns = 0, gameObject = {
++        transform = transform, GetComponentInChildren = function() end,
++        GetComponents = function() return { [0] = collider, Length = 1 } end,
++    } }
++    local env = setmetatable({
++        CS = { UnityEngine = { Vector3 = V, Quaternion = { identity = {} } } },
++        typeof = function(v) return v end,
++        self = { gameObject = {}, transform = { Find = function() return seat end, parent = {
++            Find = function() if not missing_boarding then return boarding end end,
++        } } },
++    }, { __index = _G })
++    function actor:IsSitting() return self.sitting end
++    function actor:SitDown() self.sitting = true; env.OnSeatEntered(self) end
++    function actor:StandUp()
++        if self.fail_stand then self.fail_stand = false; error("seat service temporarily unavailable") end
++        self.sitting = false
++        env.OnSeatExited(self)
++    end
++    function actor:Immobilize(flag)
++        if self.fail_unlock and not flag then self.fail_unlock = false; error("temporarily unavailable") end
++        self.locked = flag
++    end
++    function actor:Teleport()
++        if self.fail_teleport then error("landing unavailable") end
++        self.returns = self.returns + 1
++    end
++    assert(loadfile("runtime/star_trail_ferris_seat.lua", "t", env))()
++    env.Start()
++    local function enter()
++        assert(env.RequestSeat(actor) and env.IsPassenger(actor))
++        assert(actor.locked and not collider.enabled and transform.parent == seat)
++    end
++    local function restored()
++        assert(not actor.locked, "rider is still immobilized")
++        assert(collider.enabled, "rider collider is still disabled")
++        assert(transform.parent == parent, "rider is still parented to the cabin")
++        assert(env.IsAvailable(), "cabin is still occupied")
++    end
++    return env, actor, enter, restored
++end
++
++local cases = {
++    { "exit and repeated cleanup", function()
++        local seat, actor, enter, restored = setup()
++        enter()
++        seat.ReleaseSeat(actor)
++        seat.OnDestroy()
++        restored()
++        assert(actor.returns == 1)
++    end },
++    { "despawn while the avatar still exists", function()
++        local seat, actor, enter, restored = setup()
++        enter()
++        seat.OnActorDespawned({})
++        assert(seat.IsPassenger(actor))
++        seat.OnActorDespawned(actor)
++        restored()
++        assert(not actor.sitting and actor.returns == 0)
++    end },
++    { "landing failure during disable", function()
++        local seat, actor, enter, restored = setup()
++        enter()
++        actor.fail_teleport = true
++        seat.OnDisable()
++        restored()
++    end },
++    { "temporary movement service failure", function()
++        local seat, actor, enter, restored = setup()
++        enter()
++        actor.fail_unlock = true
++        seat.ReleaseSeat(actor)
++        seat.LateUpdate()
++        restored()
++        assert(actor.returns == 1)
++    end },
++    { "temporary seat service failure", function()
++        local seat, actor, enter, restored = setup()
++        enter()
++        actor.fail_stand = true
++        seat.ReleaseSeat(actor)
++        seat.LateUpdate()
++        restored()
++        assert(not actor.sitting and actor.returns == 1)
++    end },
++    { "temporary movement service failure during disable", function()
++        local seat, actor, enter, restored = setup()
++        enter()
++        actor.fail_unlock = true
++        seat.OnDisable()
++        restored()
++    end },
++    { "cabin without a boarding point", function()
++        local seat, actor = setup(true)
++        assert(not seat.IsAvailable() and not seat.RequestSeat(actor))
++    end },
++}
++
++local function root_case(action, failing_seat, photo)
++    local old_camera = { enabled = false }
++    local ride_camera = { activeSelf = true }
++    function ride_camera:SetActive(active) self.activeSelf = active end
++    local restored_ui, released, removed = 0, 0, 0
++    local env = setmetatable({
++        CS = {
++            UnityEngine = { Object = { Destroy = function() removed = removed + 1 end } },
++            DouyinUIService = { ShowUI = function() restored_ui = restored_ui + 1 end },
++        },
++    }, { __index = _G })
++    assert(loadfile("runtime/star_trail_ferris.lua", "t", env))()
++    local actor = {}
++    local trip = { actor = actor, cameraObject = ride_camera, sourceCamera = old_camera, sourceWasOn = true,
++        cabin = { controller = { ReleaseSeat = function(who, departure)
++            assert(who == actor and (departure == true) == (action == "OnActorDespawned"))
++            released = released + 1
++            if failing_seat then error("cabin was unloaded") end
++        end } },
++        photo = photo and { game = true, canvases = {} } or nil,
++    }
++    local function upvalue(fn, name)
++        for index = 1, 20 do
++            local key, value = debug.getupvalue(fn, index)
++            if key == name then return index, value end
++        end
++        error("missing test target: " .. name)
++    end
++    local _, disembark = upvalue(env.OnDisable, "disembark")
++    debug.setupvalue(disembark, (upvalue(disembark, "ride")), trip)
++    assert(env[action], "Ferris root departure callback is absent")(actor)
++    assert(old_camera.enabled and not ride_camera.activeSelf and removed == 1, "ride camera was not released")
++    assert(released == 1 and restored_ui == (photo and 1 or 0), "departure left UI or seat resources")
++end
++
++cases[#cases + 1] = { "root camera recovery after cabin unload", function() root_case("OnDisable", true, true) end }
++cases[#cases + 1] = { "root closes photo and seat on actor departure", function()
++    root_case("OnActorDespawned", false, true)
++end }
++
++local failed = 0
++for _, case in ipairs(cases) do
++    local ok, message = pcall(case[2])
++    print((ok and "PASS " or "FAIL ") .. case[1] .. (ok and "" or " | " .. tostring(message)))
++    if not ok then failed = failed + 1 end
++end
++assert(failed == 0, tostring(failed) .. " failed Ferris seat cases")
+diff --git a/tests/stability_recovery_spec.lua b/tests/stability_recovery_spec.lua
+new file mode 100644
+--- /dev/null
++++ b/tests/stability_recovery_spec.lua
+@@ -0,0 +1,154 @@
++local function load_runtime(path, dependencies, globals)
++    globals = globals or {}
++    globals.require = function(name) return dependencies[name] or require(name) end
++    local env = setmetatable(globals, { __index = _G })
++    return assert(loadfile("runtime/" .. path .. ".lua", "t", env))() or env
++end
++
++local function check(actual, expected)
++    assert(actual == expected, ("expected %s, got %s"):format(tostring(expected), tostring(actual)))
++end
++
++local quiet = { create = function() return { info = function() end, warnOnce = function() end } end }
++
++local function wish_clock_recovery()
++    local stamp, writes = 1796832000, 0
++    local clock_unavailable, room_unavailable = true, true
++    local published, ledger = nil, ""
++    local t, p = { realtimeSinceStartup = 5 }, { x = 1, y = 0, z = 1 }
++    local actor = { position = p }
++    local player = { playerID = 5, playerOpenID = "fixture", playerName = "Guest", GetActor = function() return actor end }
++    local env = load_runtime("wish_lantern_room", { ["official.core.logger"] = quiet }, {
++        CS = {
++            UnityEngine = { Time = t, Application = { platform = 2 }, RuntimePlatform = { WebGLPlayer = 1 } },
++            DouyinPlayerService = { GetLocalPlayer = function() return player end, GetPlayer = function() return player end },
++            DouyinNetService = { isNetworkSettled = true },
++            DouyinUtility = { GetServerUnixTime = function()
++                if clock_unavailable then error("time unavailable during reconnect") end
++                return stamp
++            end },
++        },
++        DouyinRoomService = { GetCurrentRoomInfo = function(callback)
++            if room_unavailable then error("room unavailable during reconnect") end
++            callback({ roomID = "fixture-room" })
++        end },
++        self = {
++            IsSpawned = function() return true end, HasOwnership = function() return true end,
++            transform = { Find = function() return { position = p } end },
++        },
++        wishLedger = {
++            GetValue = function() return ledger end,
++            SetValue = function(_, value) ledger, writes = value, writes + 1 end,
++        },
++        dkjson = {
++            decode = function() return published end,
++            encode = function(value) published = value; return "encoded-lantern-room" end,
++        },
++    })
++    local ticket = ("%d.5.1"):format(stamp)
++    check(env.ReadWishRoom(), nil)
++    env.AcceptWish(5, ticket, 1, 1)
++    check(writes, 0)
++    clock_unavailable = false
++    check(env.ReadWishRoom(), nil)
++    t.realtimeSinceStartup, stamp, room_unavailable = 8.1, stamp + 3, false
++    local room, id, _, server = env.ReadWishRoom()
++    check(room.count, 0)
++    check(id, "fixture-room")
++    check(server, stamp)
++    actor.position = nil
++    env.AcceptWish(5, ticket, 1, 1)
++    check(writes, 0)
++    actor.position = p
++    env.AcceptWish(5, ticket, 1, 1)
++    check(writes, 1)
++    check(published[1], 1)
++    env.AcceptWish(5, ticket, 1, 1)
++    check(writes, 1)
++end
++
++local function west_ball_recovery()
++    local function point(x, y, z) return { x = x, y = y, z = z } end
++    local Runtime = load_runtime("cat_bell_puzzle", {
++        ["official.core.logger"] = quiet,
++        ["runtime.lifetime"] = {},
++    }, { CS = { UnityEngine = { Vector3 = point } } })
++    local garden = point(-142, 5, 16)
++    local player = { isLocal = true, position = point(garden.x, garden.y, garden.z + 3), CanMove = function() return true end }
++    local placed = { plate = 1, node = { position = point(-145.3, 5, 19) } }
++    local lost = { node = { position = point(-145, -5, 19) }, spawn = point(-144, 6, 22), rotation = {}, vx = 7, vz = 4 }
++    local noticed = 0
++    local fixture = setmetatable({ garden = garden, balls = { placed, lost }, state = { gate = true, bridge = false },
++        access = { notice = function() noticed = noticed + 1 end },
++    }, Runtime)
++    fixture:push_ball(2, player.position, 0, 0, .05, 1)
++    check(lost.node.position, lost.spawn)
++    check(lost.vx, 0)
++    lost.node.position = point(-144, 6, 25)
++    local on_plate = placed.node.position
++    check(fixture:reset_balls(player, 2), true)
++    check(lost.node.position, lost.spawn)
++    check(placed.node.position, on_plate)
++    check(fixture.state.bridge, false)
++    check(noticed, 1)
++    player.position = point(0, 0, 0)
++    check(fixture:reset_balls(player, 3), false)
++    fixture.state.bridge = true
++    player.position = point(garden.x, garden.y, garden.z + 3)
++    check(fixture:reset_balls(player, 4), false)
++end
++
++local function altar_interrupted()
++    local Altar = load_runtime("stargazing_altar", {
++        ["official.core.logger"] = quiet,
++        ["runtime.stargazing_altar_scene"] = {}, ["runtime.stargazing_altar_camera"] = {},
++        ["runtime.stargazing_star_kite"] = {}, ["runtime.stargazing_altar_view"] = {},
++    })
++    local stops, tries, locks, camera_on = 0, 0, 0, true
++    local p = { x = 0, y = 0, z = 0 }
++    local actor = { isLocal = true, position = p, CanMove = function() return true end }
++    local profile = { altar_slots = {} }
++    for _, slot in ipairs(require("config.world_registry").altar_slots) do profile.altar_slots[slot.item_id] = true end
++    local fixture = setmetatable({
++        root = { position = p }, show = { actor = actor, start = 1, until_time = 100, camera = true },
++        access = {
++            profile = function() return profile, true end,
++            available = function() return true end,
++            lock = function() locks = locks + 1; return true end,
++            release = function()
++                tries = tries + 1
++                if tries == 1 then error("movement service temporarily unavailable") end
++                return true
++            end,
++        },
++        review = { update = function() return true end, stop = function() camera_on = false end,
++            start = function() camera_on = true; return true end },
++        scene = { stop = function() stops = stops + 1 end, whale_position = function() end,
++            update = function() end, start = function() end },
++        flight = { update = function() end }, view = { update = function() end },
++    }, Altar)
++    fixture:update(actor, 2, true)
++    check(fixture.show, nil)
++    check(camera_on, false)
++    check(stops, 1)
++    check(fixture.release_pending, true)
++    fixture:update(actor, 3, false)
++    check(fixture.release_pending, false)
++    check(locks, 0)
++    check(profile.mount_unlocked, nil)
++    actor.position = { x = 20, y = 0, z = 0 }
++    fixture:update(actor, 4, false)
++    actor.position = p
++    fixture:update(actor, 5, false)
++    check(locks, 1)
++    check(camera_on, true)
++end
++
++local failed = 0
++for _, case in ipairs({ { "wish server and room recovery", wish_clock_recovery },
++    { "west ball recovery", west_ball_recovery }, { "altar focus and release recovery", altar_interrupted } }) do
++    local ok, result = pcall(case[2])
++    print((ok and "PASS " or "FAIL ") .. case[1] .. (ok and "" or " | " .. tostring(result)))
++    if not ok then failed = failed + 1 end
++end
++assert(failed == 0, ("%d stability cases failed"):format(failed))

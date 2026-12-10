@@ -1,0 +1,278 @@
+{
+  "format": "GLB 2.0",
+  "units": "m",
+  "up_axis": "+Y",
+  "front_axis": "+Z",
+  "assets": [
+    {
+      "id": "star_moon_cream_plaza",
+      "file": "star_moon_cream_plaza.glb",
+      "title": "星月奶油拼花广场地台",
+      "triangles": 1474,
+      "max_triangles": 1500,
+      "bounds_min_m_xyz": [
+        -3.048,
+        0.0,
+        -3.048
+      ],
+      "bounds_max_m_xyz": [
+        3.048,
+        0.0849,
+        3.048
+      ],
+      "dimensions_m_xyz": [
+        6.096,
+        0.085,
+        6.096
+      ],
+      "anchors": {}
+    },
+    {
+      "id": "fairytale_pebble_tiles",
+      "file": "fairytale_pebble_tiles.glb",
+      "title": "童话卵石步道砖",
+      "triangles": 1218,
+      "max_triangles": 1500,
+      "bounds_min_m_xyz": [
+        -1.5687,
+        0.0,
+        -0.8311
+      ],
+      "bounds_max_m_xyz": [
+        1.6409,
+        0.1863,
+        0.8162
+      ],
+      "dimensions_m_xyz": [
+        3.21,
+        0.186,
+        1.647
+      ],
+      "anchors": {
+        "PathLeft": {
+          "position_m_xyz": [
+            -1.61,
+            0.0,
+            0.3
+          ],
+          "purpose": "Align an adjoining path module"
+        },
+        "PathRight": {
+          "position_m_xyz": [
+            1.64,
+            0.0,
+            0.11
+          ],
+          "purpose": "Align an adjoining path module"
+        }
+      }
+    },
+    {
+      "id": "candy_cliff_cloud_edging",
+      "file": "candy_cliff_cloud_edging.glb",
+      "title": "糖果悬崖云岩包边",
+      "triangles": 2212,
+      "max_triangles": 2500,
+      "bounds_min_m_xyz": [
+        -3.6766,
+        -2.5976,
+        -1.5062
+      ],
+      "bounds_max_m_xyz": [
+        3.4558,
+        0.06,
+        1.2758
+      ],
+      "dimensions_m_xyz": [
+        7.132,
+        2.658,
+        2.782
+      ],
+      "anchors": {
+        "CliffRim": {
+          "position_m_xyz": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "purpose": "Match the cliff top and turn +Z toward the drop"
+        },
+        "RimLeft": {
+          "position_m_xyz": [
+            -3.1355,
+            0.0,
+            -1.2342
+          ],
+          "purpose": "Left edge of the reference cliff arc"
+        },
+        "RimRight": {
+          "position_m_xyz": [
+            3.1355,
+            0.0,
+            -1.2342
+          ],
+          "purpose": "Right edge of the reference cliff arc"
+        }
+      }
+    },
+    {
+      "id": "star_flowerbed_fence",
+      "file": "star_flowerbed_fence.glb",
+      "title": "星星花坛围栏",
+      "triangles": 1908,
+      "max_triangles": 2500,
+      "bounds_min_m_xyz": [
+        -1.8812,
+        0.0,
+        -0.6194
+      ],
+      "bounds_max_m_xyz": [
+        1.8812,
+        0.729,
+        0.1626
+      ],
+      "dimensions_m_xyz": [
+        3.762,
+        0.729,
+        0.782
+      ],
+      "anchors": {
+        "FenceLeft": {
+          "position_m_xyz": [
+            -1.7102,
+            0.0,
+            -0.4568
+          ],
+          "purpose": "Left post center at ground level"
+        },
+        "FenceRight": {
+          "position_m_xyz": [
+            1.7102,
+            0.0,
+            -0.4568
+          ],
+          "purpose": "Right post center at ground level"
+        }
+      }
+    },
+    {
+      "id": "fairytale_cake_terrace",
+      "file": "fairytale_cake_terrace.glb",
+      "title": "童话双层蛋糕圆台",
+      "triangles": 2552,
+      "max_triangles": 3000,
+      "bounds_min_m_xyz": [
+        -4.108,
+        0.0,
+        -4.108
+      ],
+      "bounds_max_m_xyz": [
+        4.108,
+        0.4418,
+        4.108
+      ],
+      "dimensions_m_xyz": [
+        8.216,
+        0.442,
+        8.216
+      ],
+      "anchors": {
+        "PlantingSurface": {
+          "position_m_xyz": [
+            0.0,
+            0.299,
+            -0.0
+          ],
+          "purpose": "Center of the upper terrace at finished height"
+        }
+      }
+    },
+    {
+      "id": "starlight_shrub_cluster",
+      "file": "starlight_shrub_cluster.glb",
+      "title": "星草双灌木组合簇",
+      "triangles": 1646,
+      "max_triangles": 1800,
+      "bounds_min_m_xyz": [
+        -1.0645,
+        -0.001,
+        -0.7642
+      ],
+      "bounds_max_m_xyz": [
+        1.1302,
+        1.2757,
+        0.8729
+      ],
+      "dimensions_m_xyz": [
+        2.195,
+        1.277,
+        1.637
+      ],
+      "anchors": {}
+    },
+    {
+      "id": "star_sea_waterfall_pool",
+      "file": "star_sea_waterfall_pool.glb",
+      "title": "星海瀑布浪花潭",
+      "triangles": 2858,
+      "max_triangles": 3000,
+      "bounds_min_m_xyz": [
+        -2.6,
+        -0.01,
+        -2.1529
+      ],
+      "bounds_max_m_xyz": [
+        2.6585,
+        0.8238,
+        2.1522
+      ],
+      "dimensions_m_xyz": [
+        5.258,
+        0.834,
+        4.305
+      ],
+      "anchors": {
+        "FallImpact": {
+          "position_m_xyz": [
+            0.0,
+            0.205,
+            -0.0
+          ],
+          "purpose": "Aim the waterfall at the center of the foam crown"
+        }
+      }
+    },
+    {
+      "id": "galaxy_marshmallow_cloud_bed",
+      "file": "galaxy_marshmallow_cloud_bed.glb",
+      "title": "星河棉花糖云毯",
+      "triangles": 3418,
+      "max_triangles": 3500,
+      "bounds_min_m_xyz": [
+        -57.9083,
+        -33.5518,
+        -37.6881
+      ],
+      "bounds_max_m_xyz": [
+        61.328,
+        0.0,
+        36.5459
+      ],
+      "dimensions_m_xyz": [
+        119.236,
+        33.552,
+        74.234
+      ],
+      "anchors": {
+        "CloudTop": {
+          "position_m_xyz": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "purpose": "Reference height of the highest puff"
+        }
+      }
+    }
+  ]
+}

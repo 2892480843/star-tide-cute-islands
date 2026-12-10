@@ -1,0 +1,1662 @@
+{
+  "title": "星潮萌岛：奇幻浮空大世界",
+  "coordinate_system": "editor_m_y_up",
+  "span_x_m": 385,
+  "span_z_m": 396,
+  "walk_meshes": [
+    "walk_main",
+    "walk_east",
+    "walk_west",
+    "walk_south",
+    "walk_north",
+    "walk_parkour_01",
+    "walk_parkour_02",
+    "walk_parkour_03",
+    "walk_parkour_04",
+    "walk_parkour_05",
+    "walk_parkour_06",
+    "walk_parkour_07",
+    "walk_parkour_08",
+    "walk_parkour_09",
+    "walk_parkour_10",
+    "walk_parkour_11",
+    "walk_parkour_12",
+    "walk_south_dock",
+    "walk_sky_ring",
+    "walk_race_access"
+  ],
+  "triangles": 81140,
+  "island_order": [
+    "main",
+    "east",
+    "west",
+    "south",
+    "north"
+  ],
+  "islands": {
+    "east": {
+      "center": {
+        "x": 140,
+        "y": 10,
+        "z": 0
+      },
+      "floor": "#BAE8E7",
+      "name": "彩虹弹跳云谷",
+      "portal": "#4AE3D6",
+      "radius_x": 54,
+      "radius_z": 39,
+      "rock": "#83AAD2"
+    },
+    "main": {
+      "center": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "floor": "#EADAF0",
+      "name": "糖云萌灯市",
+      "portal": "#FFD15C",
+      "radius_x": 65,
+      "radius_z": 60,
+      "rock": "#A094CF"
+    },
+    "north": {
+      "center": {
+        "x": 0,
+        "y": 32,
+        "z": -155
+      },
+      "floor": "#CBD9F7",
+      "name": "观星游乐云顶",
+      "portal": "#7BACE8",
+      "radius_x": 49,
+      "radius_z": 46,
+      "rock": "#8F9CCD"
+    },
+    "south": {
+      "center": {
+        "x": 0,
+        "y": -12,
+        "z": 145
+      },
+      "floor": "#FFE1E5",
+      "name": "星海垂钓与萌宠湾",
+      "portal": "#FF9EB5",
+      "radius_x": 41,
+      "radius_z": 50,
+      "rock": "#B894CB"
+    },
+    "west": {
+      "center": {
+        "x": -140,
+        "y": 5,
+        "z": 0
+      },
+      "floor": "#DDD0F6",
+      "name": "听风猫铃谜境",
+      "portal": "#AD9BEC",
+      "radius_x": 51,
+      "radius_z": 38,
+      "rock": "#9B89C4"
+    }
+  },
+  "portals": [
+    {
+      "destination": "west",
+      "id": "gate_to_west",
+      "sign": 1
+    },
+    {
+      "destination": "south",
+      "id": "gate_to_south",
+      "sign": 2
+    },
+    {
+      "destination": "main",
+      "id": "gate_to_main",
+      "sign": 3
+    },
+    {
+      "destination": "north",
+      "id": "gate_to_north",
+      "sign": 4
+    },
+    {
+      "destination": "east",
+      "id": "gate_to_east",
+      "sign": 5
+    },
+    {
+      "destination": "main",
+      "id": "return_from_east",
+      "sign": 3
+    },
+    {
+      "destination": "main",
+      "id": "return_from_west",
+      "sign": 3
+    },
+    {
+      "destination": "main",
+      "id": "return_from_south",
+      "sign": 3
+    },
+    {
+      "destination": "main",
+      "id": "return_from_north",
+      "sign": 3
+    }
+  ],
+  "race": {
+    "center": {
+      "x": 0,
+      "y": 41,
+      "z": -155
+    },
+    "checkpoints": [
+      "race_start",
+      "race_check_east",
+      "race_check_south",
+      "race_check_west"
+    ],
+    "radius_x": 43,
+    "radius_z": 39,
+    "ramp_from": {
+      "x": 10,
+      "y": 32,
+      "z": -160
+    },
+    "ramp_landing_m": 4,
+    "ramp_to": {
+      "x": 36,
+      "y": 41,
+      "z": -160
+    },
+    "ramp_width": 7.5,
+    "track_width": 9
+  },
+  "destinations": {
+    "east": "arrival_east",
+    "main": "arrival_main",
+    "north": "arrival_north",
+    "south": "arrival_south",
+    "west": "arrival_west"
+  },
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": -34
+  },
+  "anchors": {
+    "altar": {
+      "island": "north",
+      "kind": "altar",
+      "position": {
+        "x": 19,
+        "y": 32,
+        "z": -147
+      },
+      "surface": "north",
+      "editor_position_m": [
+        19,
+        32,
+        -147
+      ]
+    },
+    "altar_slot_01": {
+      "island": "north",
+      "kind": "offering",
+      "position": {
+        "x": 15,
+        "y": 32,
+        "z": -148
+      },
+      "surface": "north",
+      "editor_position_m": [
+        15,
+        32,
+        -148
+      ]
+    },
+    "altar_slot_02": {
+      "island": "north",
+      "kind": "offering",
+      "position": {
+        "x": 17,
+        "y": 32,
+        "z": -144
+      },
+      "surface": "north",
+      "editor_position_m": [
+        17,
+        32,
+        -144
+      ]
+    },
+    "altar_slot_03": {
+      "island": "north",
+      "kind": "offering",
+      "position": {
+        "x": 19,
+        "y": 32,
+        "z": -143
+      },
+      "surface": "north",
+      "editor_position_m": [
+        19,
+        32,
+        -143
+      ]
+    },
+    "altar_slot_04": {
+      "island": "north",
+      "kind": "offering",
+      "position": {
+        "x": 21,
+        "y": 32,
+        "z": -144
+      },
+      "surface": "north",
+      "editor_position_m": [
+        21,
+        32,
+        -144
+      ]
+    },
+    "altar_slot_05": {
+      "island": "north",
+      "kind": "offering",
+      "position": {
+        "x": 23,
+        "y": 32,
+        "z": -148
+      },
+      "surface": "north",
+      "editor_position_m": [
+        23,
+        32,
+        -148
+      ]
+    },
+    "aquarium": {
+      "island": "south",
+      "kind": "landmark",
+      "position": {
+        "x": 15,
+        "y": -12,
+        "z": 148
+      },
+      "surface": "south",
+      "editor_position_m": [
+        15,
+        -12,
+        148
+      ]
+    },
+    "arrival_east": {
+      "island": "east",
+      "kind": "arrival",
+      "position": {
+        "x": 108,
+        "y": 10,
+        "z": -7
+      },
+      "surface": "east",
+      "editor_position_m": [
+        108,
+        10,
+        -7
+      ]
+    },
+    "arrival_main": {
+      "island": "main",
+      "kind": "arrival",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -30
+      },
+      "surface": "main",
+      "editor_position_m": [
+        0,
+        0,
+        -30
+      ]
+    },
+    "arrival_north": {
+      "island": "north",
+      "kind": "arrival",
+      "position": {
+        "x": 0,
+        "y": 32,
+        "z": -176
+      },
+      "surface": "north",
+      "editor_position_m": [
+        0,
+        32,
+        -176
+      ]
+    },
+    "arrival_south": {
+      "island": "south",
+      "kind": "arrival",
+      "position": {
+        "x": 0,
+        "y": -12,
+        "z": 119
+      },
+      "surface": "south",
+      "editor_position_m": [
+        0,
+        -12,
+        119
+      ]
+    },
+    "arrival_west": {
+      "island": "west",
+      "kind": "arrival",
+      "position": {
+        "x": -110,
+        "y": 5,
+        "z": -8
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -110,
+        5,
+        -8
+      ]
+    },
+    "bait_counter": {
+      "island": "south",
+      "kind": "station",
+      "position": {
+        "x": -6,
+        "y": -12,
+        "z": 136
+      },
+      "surface": "south",
+      "editor_position_m": [
+        -6,
+        -12,
+        136
+      ]
+    },
+    "chime_blue": {
+      "island": "west",
+      "kind": "chime",
+      "position": {
+        "x": -153,
+        "y": 5,
+        "z": -7
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -153,
+        5,
+        -7
+      ]
+    },
+    "chime_celadon": {
+      "island": "west",
+      "kind": "chime",
+      "position": {
+        "x": -145,
+        "y": 5,
+        "z": -7
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -145,
+        5,
+        -7
+      ]
+    },
+    "chime_gate": {
+      "island": "west",
+      "kind": "gate",
+      "position": {
+        "x": -140,
+        "y": 5,
+        "z": 6
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -140,
+        5,
+        6
+      ]
+    },
+    "chime_gold": {
+      "island": "west",
+      "kind": "chime",
+      "position": {
+        "x": -137,
+        "y": 5,
+        "z": -7
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -137,
+        5,
+        -7
+      ]
+    },
+    "chime_order_marker": {
+      "island": "west",
+      "kind": "sign",
+      "position": {
+        "x": -121,
+        "y": 5,
+        "z": -10
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -121,
+        5,
+        -10
+      ]
+    },
+    "chime_pink": {
+      "island": "west",
+      "kind": "chime",
+      "position": {
+        "x": -161,
+        "y": 5,
+        "z": -7
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -161,
+        5,
+        -7
+      ]
+    },
+    "chime_purple": {
+      "island": "west",
+      "kind": "chime",
+      "position": {
+        "x": -129,
+        "y": 5,
+        "z": -7
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -129,
+        5,
+        -7
+      ]
+    },
+    "claw_station": {
+      "island": "main",
+      "kind": "station",
+      "position": {
+        "x": -21,
+        "y": 0,
+        "z": -2
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -21,
+        0,
+        -2
+      ]
+    },
+    "cloud_gate": {
+      "island": "main",
+      "kind": "landmark",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -25
+      },
+      "surface": "main",
+      "editor_position_m": [
+        0,
+        0,
+        -25
+      ]
+    },
+    "collect_east_01": {
+      "island": "east",
+      "kind": "collect",
+      "position": {
+        "x": 111,
+        "y": 10,
+        "z": 5
+      },
+      "surface": "east",
+      "editor_position_m": [
+        111,
+        10,
+        5
+      ]
+    },
+    "collect_east_02": {
+      "island": "east",
+      "kind": "collect",
+      "position": {
+        "x": 139,
+        "y": 10,
+        "z": -16
+      },
+      "surface": "east",
+      "editor_position_m": [
+        139,
+        10,
+        -16
+      ]
+    },
+    "collect_main_01": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": -4,
+        "y": 0,
+        "z": -21
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -4,
+        0,
+        -21
+      ]
+    },
+    "collect_main_02": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": -20
+      },
+      "surface": "main",
+      "editor_position_m": [
+        4,
+        0,
+        -20
+      ]
+    },
+    "collect_main_03": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": -7,
+        "y": 0,
+        "z": -3
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -7,
+        0,
+        -3
+      ]
+    },
+    "collect_main_04": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": -2
+      },
+      "surface": "main",
+      "editor_position_m": [
+        7,
+        0,
+        -2
+      ]
+    },
+    "collect_main_05": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": -9,
+        "y": 0,
+        "z": 12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -9,
+        0,
+        12
+      ]
+    },
+    "collect_main_06": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": 9,
+        "y": 0,
+        "z": 12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        9,
+        0,
+        12
+      ]
+    },
+    "collect_main_07": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": -9,
+        "y": 0,
+        "z": 23
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -9,
+        0,
+        23
+      ]
+    },
+    "collect_main_08": {
+      "island": "main",
+      "kind": "collect",
+      "position": {
+        "x": 11,
+        "y": 0,
+        "z": 26
+      },
+      "surface": "main",
+      "editor_position_m": [
+        11,
+        0,
+        26
+      ]
+    },
+    "collect_west_01": {
+      "island": "west",
+      "kind": "collect",
+      "position": {
+        "x": -123,
+        "y": 5,
+        "z": 10
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -123,
+        5,
+        10
+      ]
+    },
+    "collect_west_02": {
+      "island": "west",
+      "kind": "collect",
+      "position": {
+        "x": -163,
+        "y": 5,
+        "z": -12
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -163,
+        5,
+        -12
+      ]
+    },
+    "craft_station": {
+      "island": "main",
+      "kind": "station",
+      "position": {
+        "x": -22,
+        "y": 0,
+        "z": 12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -22,
+        0,
+        12
+      ]
+    },
+    "ferris_board": {
+      "island": "north",
+      "kind": "station",
+      "position": {
+        "x": -20,
+        "y": 32,
+        "z": -145
+      },
+      "surface": "north",
+      "editor_position_m": [
+        -20,
+        32,
+        -145
+      ]
+    },
+    "ferris_wheel": {
+      "island": "north",
+      "kind": "landmark",
+      "position": {
+        "x": -20,
+        "y": 32,
+        "z": -151
+      },
+      "surface": "north",
+      "editor_position_m": [
+        -20,
+        32,
+        -151
+      ]
+    },
+    "fishing_01": {
+      "island": "south",
+      "kind": "fishing",
+      "position": {
+        "x": -18,
+        "y": -12,
+        "z": 173
+      },
+      "surface": "south",
+      "editor_position_m": [
+        -18,
+        -12,
+        173
+      ]
+    },
+    "fishing_02": {
+      "island": "south",
+      "kind": "fishing",
+      "position": {
+        "x": -12,
+        "y": -12,
+        "z": 173
+      },
+      "surface": "south",
+      "editor_position_m": [
+        -12,
+        -12,
+        173
+      ]
+    },
+    "fishing_03": {
+      "island": "south",
+      "kind": "fishing",
+      "position": {
+        "x": -6,
+        "y": -12,
+        "z": 173
+      },
+      "surface": "south",
+      "editor_position_m": [
+        -6,
+        -12,
+        173
+      ]
+    },
+    "fishing_04": {
+      "island": "south",
+      "kind": "fishing",
+      "position": {
+        "x": 0,
+        "y": -12,
+        "z": 173
+      },
+      "surface": "south",
+      "editor_position_m": [
+        0,
+        -12,
+        173
+      ]
+    },
+    "gate_to_east": {
+      "island": "main",
+      "kind": "portal",
+      "position": {
+        "x": 16,
+        "y": 0,
+        "z": -12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        16,
+        0,
+        -12
+      ]
+    },
+    "gate_to_main": {
+      "island": "main",
+      "kind": "portal",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        0,
+        0,
+        -12
+      ]
+    },
+    "gate_to_north": {
+      "island": "main",
+      "kind": "portal",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        8,
+        0,
+        -12
+      ]
+    },
+    "gate_to_south": {
+      "island": "main",
+      "kind": "portal",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -8,
+        0,
+        -12
+      ]
+    },
+    "gate_to_west": {
+      "island": "main",
+      "kind": "portal",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -12
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -16,
+        0,
+        -12
+      ]
+    },
+    "parkour_01": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 114,
+        "y": 10,
+        "z": 6
+      },
+      "surface": "parkour_01",
+      "editor_position_m": [
+        114,
+        10,
+        6
+      ]
+    },
+    "parkour_02": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 122,
+        "y": 12,
+        "z": 6
+      },
+      "surface": "parkour_02",
+      "editor_position_m": [
+        122,
+        12,
+        6
+      ]
+    },
+    "parkour_03": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 130,
+        "y": 14.5,
+        "z": 9
+      },
+      "surface": "parkour_03",
+      "editor_position_m": [
+        130,
+        14.5,
+        9
+      ]
+    },
+    "parkour_04": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 138,
+        "y": 17,
+        "z": 11
+      },
+      "surface": "parkour_04",
+      "editor_position_m": [
+        138,
+        17,
+        11
+      ]
+    },
+    "parkour_05": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 146,
+        "y": 19.5,
+        "z": 11
+      },
+      "surface": "parkour_05",
+      "editor_position_m": [
+        146,
+        19.5,
+        11
+      ]
+    },
+    "parkour_06": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 154,
+        "y": 22,
+        "z": 13
+      },
+      "surface": "parkour_06",
+      "editor_position_m": [
+        154,
+        22,
+        13
+      ]
+    },
+    "parkour_07": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 161,
+        "y": 24.5,
+        "z": 13
+      },
+      "surface": "parkour_07",
+      "editor_position_m": [
+        161,
+        24.5,
+        13
+      ]
+    },
+    "parkour_08": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 168,
+        "y": 27,
+        "z": 11
+      },
+      "surface": "parkour_08",
+      "editor_position_m": [
+        168,
+        27,
+        11
+      ]
+    },
+    "parkour_09": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 173,
+        "y": 29.5,
+        "z": 5
+      },
+      "surface": "parkour_09",
+      "editor_position_m": [
+        173,
+        29.5,
+        5
+      ]
+    },
+    "parkour_10": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 177,
+        "y": 32,
+        "z": -1
+      },
+      "surface": "parkour_10",
+      "editor_position_m": [
+        177,
+        32,
+        -1
+      ]
+    },
+    "parkour_11": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 178,
+        "y": 34.5,
+        "z": -7
+      },
+      "surface": "parkour_11",
+      "editor_position_m": [
+        178,
+        34.5,
+        -7
+      ]
+    },
+    "parkour_12": {
+      "island": "east",
+      "kind": "parkour",
+      "position": {
+        "x": 176,
+        "y": 37,
+        "z": -14
+      },
+      "surface": "parkour_12",
+      "editor_position_m": [
+        176,
+        37,
+        -14
+      ]
+    },
+    "parkour_finish": {
+      "island": "east",
+      "kind": "finish",
+      "position": {
+        "x": 176,
+        "y": 37,
+        "z": -14
+      },
+      "surface": "parkour_12",
+      "editor_position_m": [
+        176,
+        37,
+        -14
+      ]
+    },
+    "parkour_flag_01": {
+      "island": "east",
+      "kind": "checkpoint",
+      "position": {
+        "x": 130.5,
+        "y": 14.5,
+        "z": 10.5
+      },
+      "surface": "parkour_03",
+      "editor_position_m": [
+        130.5,
+        14.5,
+        10.5
+      ]
+    },
+    "parkour_flag_02": {
+      "island": "east",
+      "kind": "checkpoint",
+      "position": {
+        "x": 154.5,
+        "y": 22,
+        "z": 14.5
+      },
+      "surface": "parkour_06",
+      "editor_position_m": [
+        154.5,
+        22,
+        14.5
+      ]
+    },
+    "parkour_flag_03": {
+      "island": "east",
+      "kind": "checkpoint",
+      "position": {
+        "x": 173.5,
+        "y": 29.5,
+        "z": 6.5
+      },
+      "surface": "parkour_09",
+      "editor_position_m": [
+        173.5,
+        29.5,
+        6.5
+      ]
+    },
+    "parkour_flag_04": {
+      "island": "east",
+      "kind": "checkpoint",
+      "position": {
+        "x": 176.5,
+        "y": 37,
+        "z": -12.5
+      },
+      "surface": "parkour_12",
+      "editor_position_m": [
+        176.5,
+        37,
+        -12.5
+      ]
+    },
+    "parkour_start": {
+      "island": "east",
+      "kind": "start",
+      "position": {
+        "x": 110,
+        "y": 10,
+        "z": 6
+      },
+      "surface": "east",
+      "editor_position_m": [
+        110,
+        10,
+        6
+      ]
+    },
+    "pet_lawn": {
+      "island": "south",
+      "kind": "lawn",
+      "position": {
+        "x": -16,
+        "y": -12,
+        "z": 141
+      },
+      "surface": "south",
+      "editor_position_m": [
+        -16,
+        -12,
+        141
+      ]
+    },
+    "pressure_plate_left": {
+      "island": "west",
+      "kind": "pressure",
+      "position": {
+        "x": -151,
+        "y": 5,
+        "z": 21
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -151,
+        5,
+        21
+      ]
+    },
+    "pressure_plate_right": {
+      "island": "west",
+      "kind": "pressure",
+      "position": {
+        "x": -141,
+        "y": 5,
+        "z": 21
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -141,
+        5,
+        21
+      ]
+    },
+    "race_check_east": {
+      "island": "north",
+      "kind": "race",
+      "position": {
+        "x": 38.5,
+        "y": 41,
+        "z": -155
+      },
+      "surface": "sky_ring",
+      "editor_position_m": [
+        38.5,
+        41,
+        -155
+      ]
+    },
+    "race_check_south": {
+      "island": "north",
+      "kind": "race",
+      "position": {
+        "x": 0,
+        "y": 41,
+        "z": -120.5
+      },
+      "surface": "sky_ring",
+      "editor_position_m": [
+        0,
+        41,
+        -120.5
+      ]
+    },
+    "race_check_west": {
+      "island": "north",
+      "kind": "race",
+      "position": {
+        "x": -38.5,
+        "y": 41,
+        "z": -155
+      },
+      "surface": "sky_ring",
+      "editor_position_m": [
+        -38.5,
+        41,
+        -155
+      ]
+    },
+    "race_garage": {
+      "island": "north",
+      "kind": "station",
+      "position": {
+        "x": 11,
+        "y": 32,
+        "z": -171
+      },
+      "surface": "north",
+      "editor_position_m": [
+        11,
+        32,
+        -171
+      ]
+    },
+    "race_start": {
+      "island": "north",
+      "kind": "start",
+      "position": {
+        "x": 0,
+        "y": 41,
+        "z": -189.5
+      },
+      "surface": "sky_ring",
+      "editor_position_m": [
+        0,
+        41,
+        -189.5
+      ]
+    },
+    "return_from_east": {
+      "island": "east",
+      "kind": "portal",
+      "position": {
+        "x": 109,
+        "y": 10,
+        "z": -14
+      },
+      "surface": "east",
+      "editor_position_m": [
+        109,
+        10,
+        -14
+      ]
+    },
+    "return_from_north": {
+      "island": "north",
+      "kind": "portal",
+      "position": {
+        "x": 8,
+        "y": 32,
+        "z": -177
+      },
+      "surface": "north",
+      "editor_position_m": [
+        8,
+        32,
+        -177
+      ]
+    },
+    "return_from_south": {
+      "island": "south",
+      "kind": "portal",
+      "position": {
+        "x": 7,
+        "y": -12,
+        "z": 120
+      },
+      "surface": "south",
+      "editor_position_m": [
+        7,
+        -12,
+        120
+      ]
+    },
+    "return_from_west": {
+      "island": "west",
+      "kind": "portal",
+      "position": {
+        "x": -111,
+        "y": 5,
+        "z": -15
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -111,
+        5,
+        -15
+      ]
+    },
+    "secret_bridge": {
+      "island": "west",
+      "kind": "bridge",
+      "position": {
+        "x": -149,
+        "y": 5,
+        "z": 28
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -149,
+        5,
+        28
+      ]
+    },
+    "sleeping_cat_01": {
+      "island": "main",
+      "kind": "cat",
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": 18
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -30,
+        0,
+        18
+      ]
+    },
+    "sleeping_cat_02": {
+      "island": "east",
+      "kind": "cat",
+      "position": {
+        "x": 143,
+        "y": 10,
+        "z": -17
+      },
+      "surface": "east",
+      "editor_position_m": [
+        143,
+        10,
+        -17
+      ]
+    },
+    "sleeping_cat_03": {
+      "island": "west",
+      "kind": "cat",
+      "position": {
+        "x": -160,
+        "y": 5,
+        "z": 13
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -160,
+        5,
+        13
+      ]
+    },
+    "sleeping_cat_04": {
+      "island": "south",
+      "kind": "cat",
+      "position": {
+        "x": -17,
+        "y": -12,
+        "z": 135
+      },
+      "surface": "south",
+      "editor_position_m": [
+        -17,
+        -12,
+        135
+      ]
+    },
+    "sleeping_cat_05": {
+      "island": "north",
+      "kind": "cat",
+      "position": {
+        "x": 20,
+        "y": 32,
+        "z": -162
+      },
+      "surface": "north",
+      "editor_position_m": [
+        20,
+        32,
+        -162
+      ]
+    },
+    "sleeping_whale_stage": {
+      "island": "north",
+      "kind": "visual",
+      "position": {
+        "x": 19,
+        "y": 48,
+        "z": -147
+      },
+      "surface": "air",
+      "editor_position_m": [
+        19,
+        48,
+        -147
+      ]
+    },
+    "spawn": {
+      "island": "main",
+      "kind": "spawn",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -34
+      },
+      "surface": "main",
+      "editor_position_m": [
+        0,
+        0,
+        -34
+      ]
+    },
+    "spot_01": {
+      "island": "main",
+      "kind": "photo",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -20
+      },
+      "surface": "main",
+      "editor_position_m": [
+        -8,
+        0,
+        -20
+      ]
+    },
+    "spot_02": {
+      "island": "main",
+      "kind": "photo",
+      "position": {
+        "x": 26,
+        "y": 0,
+        "z": 21
+      },
+      "surface": "main",
+      "editor_position_m": [
+        26,
+        0,
+        21
+      ]
+    },
+    "spot_03": {
+      "island": "west",
+      "kind": "photo",
+      "position": {
+        "x": -146,
+        "y": 5,
+        "z": 17
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -146,
+        5,
+        17
+      ]
+    },
+    "spot_04": {
+      "island": "south",
+      "kind": "photo",
+      "position": {
+        "x": 15,
+        "y": -12,
+        "z": 158
+      },
+      "surface": "south",
+      "editor_position_m": [
+        15,
+        -12,
+        158
+      ]
+    },
+    "spot_05": {
+      "island": "north",
+      "kind": "photo",
+      "position": {
+        "x": -20,
+        "y": 54,
+        "z": -151
+      },
+      "surface": "ferris_cabin",
+      "editor_position_m": [
+        -20,
+        54,
+        -151
+      ]
+    },
+    "spot_06": {
+      "island": "north",
+      "kind": "photo",
+      "position": {
+        "x": 23,
+        "y": 32,
+        "z": -141
+      },
+      "surface": "north",
+      "editor_position_m": [
+        23,
+        32,
+        -141
+      ]
+    },
+    "star_ball": {
+      "island": "west",
+      "kind": "ball",
+      "position": {
+        "x": -132,
+        "y": 5,
+        "z": 12
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -132,
+        5,
+        12
+      ]
+    },
+    "star_cat_square": {
+      "island": "main",
+      "kind": "landmark",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 6
+      },
+      "surface": "main",
+      "editor_position_m": [
+        0,
+        0,
+        6
+      ]
+    },
+    "teleport_hub": {
+      "island": "main",
+      "kind": "sign",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -7
+      },
+      "surface": "main",
+      "editor_position_m": [
+        0,
+        0,
+        -7
+      ]
+    },
+    "west_chest": {
+      "island": "west",
+      "kind": "chest",
+      "position": {
+        "x": -151,
+        "y": 5,
+        "z": 31
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -151,
+        5,
+        31
+      ]
+    },
+    "west_pavilion": {
+      "island": "west",
+      "kind": "landmark",
+      "position": {
+        "x": -145,
+        "y": 5,
+        "z": 15
+      },
+      "surface": "west",
+      "editor_position_m": [
+        -145,
+        5,
+        15
+      ]
+    },
+    "wish_station": {
+      "island": "main",
+      "kind": "station",
+      "position": {
+        "x": 22,
+        "y": 0,
+        "z": 14
+      },
+      "surface": "main",
+      "editor_position_m": [
+        22,
+        0,
+        14
+      ]
+    },
+    "zip_return": {
+      "island": "main",
+      "kind": "zip",
+      "position": {
+        "x": 40,
+        "y": 0,
+        "z": -4
+      },
+      "surface": "main",
+      "editor_position_m": [
+        40,
+        0,
+        -4
+      ]
+    },
+    "zip_start": {
+      "island": "east",
+      "kind": "zip",
+      "position": {
+        "x": 177,
+        "y": 37,
+        "z": -16
+      },
+      "surface": "parkour_12",
+      "editor_position_m": [
+        177,
+        37,
+        -16
+      ]
+    }
+  }
+}

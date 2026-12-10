@@ -1,0 +1,226 @@
+{
+  "format": "GLB 2.0",
+  "up_axis": "Y",
+  "assets": [
+    {
+      "id": "coin_star",
+      "name": "星光币",
+      "category": "currency",
+      "file": "coin_star.glb",
+      "triangles": 784,
+      "triangle_limit": 800,
+      "size_in_model_units": [
+        1.2935,
+        1.2705,
+        0.306
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "mat_starsand",
+      "name": "流光星砂",
+      "category": "pickup",
+      "file": "mat_starsand.glb",
+      "triangles": 1384,
+      "triangle_limit": 1500,
+      "size_in_model_units": [
+        1.4027,
+        1.1695,
+        1.0959
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "mat_cloud_sugar",
+      "name": "棉花糖云晶",
+      "category": "pickup",
+      "file": "mat_cloud_sugar.glb",
+      "triangles": 1476,
+      "triangle_limit": 1500,
+      "size_in_model_units": [
+        1.4175,
+        0.8495,
+        0.8542
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": [
+        {
+          "name": "Hover",
+          "duration_seconds": 4.0,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "id": "mat_celadon_star",
+      "name": "琉璃星片",
+      "category": "pickup",
+      "file": "mat_celadon_star.glb",
+      "triangles": 664,
+      "triangle_limit": 1500,
+      "size_in_model_units": [
+        1.1833,
+        1.1254,
+        0.3556
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": [
+        {
+          "name": "Hover_Spin",
+          "duration_seconds": 4.0,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "id": "lnt_warm_bun",
+      "name": "暖玉包灯",
+      "category": "lantern",
+      "file": "lnt_warm_bun.glb",
+      "triangles": 1504,
+      "triangle_limit": 2500,
+      "size_in_model_units": [
+        1.446,
+        0.9829,
+        1.3281
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "lnt_peach_cat",
+      "name": "蜜桃猫灯",
+      "category": "lantern",
+      "file": "lnt_peach_cat.glb",
+      "triangles": 2344,
+      "triangle_limit": 2500,
+      "size_in_model_units": [
+        1.4682,
+        1.1212,
+        1.2179
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "lnt_jelly_fish",
+      "name": "果冻水母灯",
+      "category": "lantern",
+      "file": "lnt_jelly_fish.glb",
+      "triangles": 1938,
+      "triangle_limit": 2500,
+      "size_in_model_units": [
+        1.548,
+        1.4754,
+        1.3622
+      ],
+      "emissive": true,
+      "alpha_blend": true,
+      "animations": []
+    },
+    {
+      "id": "lnt_star_palace",
+      "name": "星宫琉璃灯",
+      "category": "lantern",
+      "file": "lnt_star_palace.glb",
+      "triangles": 2482,
+      "triangle_limit": 2500,
+      "size_in_model_units": [
+        1.6975,
+        1.4159,
+        1.6411
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "badge_craft_lantern",
+      "name": "百工星灯",
+      "category": "badge",
+      "file": "badge_craft_lantern.glb",
+      "triangles": 3058,
+      "triangle_limit": 4000,
+      "size_in_model_units": [
+        1.3203,
+        1.259,
+        1.2201
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "badge_parkour_wing",
+      "name": "弹跳星章",
+      "category": "badge",
+      "file": "badge_parkour_wing.glb",
+      "triangles": 3130,
+      "triangle_limit": 4000,
+      "size_in_model_units": [
+        1.6828,
+        1.2003,
+        0.7458
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "badge_puzzle_bell",
+      "name": "灵韵星章",
+      "category": "badge",
+      "file": "badge_puzzle_bell.glb",
+      "triangles": 2974,
+      "triangle_limit": 4000,
+      "size_in_model_units": [
+        1.1707,
+        1.2646,
+        1.028
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "badge_fishing_pearl",
+      "name": "汐光星章",
+      "category": "badge",
+      "file": "badge_fishing_pearl.glb",
+      "triangles": 3792,
+      "triangle_limit": 4000,
+      "size_in_model_units": [
+        2.2081,
+        1.3539,
+        1.2856
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    },
+    {
+      "id": "badge_race_trophy",
+      "name": "极速星章",
+      "category": "badge",
+      "file": "badge_race_trophy.glb",
+      "triangles": 3984,
+      "triangle_limit": 4000,
+      "size_in_model_units": [
+        1.6704,
+        1.3269,
+        1.0524
+      ],
+      "emissive": true,
+      "alpha_blend": false,
+      "animations": []
+    }
+  ]
+}

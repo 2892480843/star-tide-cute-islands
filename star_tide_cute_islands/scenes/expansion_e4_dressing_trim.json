@@ -1,0 +1,100 @@
+{
+  "baseLayout": "scenes/expansion_e2_layout.json",
+  "editorCapacityBefore": 3987,
+  "editorCapacityAfter": 3775,
+  "removedPlacements": {
+    "main": [
+      "main_distant_cloud_07",
+      "main_distant_cloud_09",
+      "main_starflower_cluster_27",
+      "main_starflower_cluster_11",
+      "main_starflower_cluster_38",
+      "main_starflower_cluster_29",
+      "main_starflower_cluster_21",
+      "main_starflower_cluster_24",
+      "main_starflower_cluster_26",
+      "main_starflower_cluster_19",
+      "main_starflower_cluster_23",
+      "main_starflower_cluster_32",
+      "main_starflower_cluster_15",
+      "main_starflower_cluster_33",
+      "main_starflower_cluster_34",
+      "main_starflower_cluster_01"
+    ],
+    "east": [
+      "east_distant_cloud_07",
+      "east_distant_cloud_06",
+      "east_starflower_cluster_03",
+      "east_starflower_cluster_10",
+      "east_starflower_cluster_21",
+      "east_starflower_cluster_13",
+      "east_starflower_cluster_32",
+      "east_starflower_cluster_17",
+      "east_starflower_cluster_02",
+      "east_starflower_cluster_30"
+    ],
+    "west": [
+      "west_distant_cloud_06",
+      "west_distant_cloud_10",
+      "west_starflower_cluster_25",
+      "west_starflower_cluster_31",
+      "west_starflower_cluster_28",
+      "west_starflower_cluster_10",
+      "west_starflower_cluster_18",
+      "west_starflower_cluster_07",
+      "west_starflower_cluster_22",
+      "west_starflower_cluster_05"
+    ],
+    "south": [
+      "south_distant_cloud_09",
+      "south_distant_cloud_02",
+      "south_starflower_cluster_34",
+      "south_starflower_cluster_27",
+      "south_starflower_cluster_38",
+      "south_starflower_cluster_39",
+      "south_starflower_cluster_32",
+      "south_starflower_cluster_30",
+      "south_starflower_cluster_05",
+      "south_starflower_cluster_35"
+    ],
+    "carnival": [
+      "carnival_distant_cloud_09",
+      "carnival_distant_cloud_02",
+      "carnival_starflower_cluster_30",
+      "carnival_starflower_cluster_15",
+      "carnival_starflower_cluster_36",
+      "carnival_starflower_cluster_07",
+      "carnival_starflower_cluster_26",
+      "carnival_starflower_cluster_01",
+      "carnival_starflower_cluster_12",
+      "carnival_starflower_cluster_11",
+      "carnival_starflower_cluster_27"
+    ],
+    "pet_farm": [
+      "pet_farm_distant_cloud_10",
+      "pet_farm_distant_cloud_06",
+      "pet_farm_starflower_cluster_17",
+      "pet_farm_starflower_cluster_41",
+      "pet_farm_starflower_cluster_16",
+      "pet_farm_starflower_cluster_32",
+      "pet_farm_starflower_cluster_19",
+      "pet_farm_starflower_cluster_25",
+      "pet_farm_starflower_cluster_04",
+      "pet_farm_starflower_cluster_08",
+      "pet_farm_starflower_cluster_12"
+    ],
+    "north": [
+      "north_distant_cloud_04",
+      "north_distant_cloud_01",
+      "north_starflower_cluster_25",
+      "north_starflower_cluster_12",
+      "north_starflower_cluster_16",
+      "north_starflower_cluster_37",
+      "north_starflower_cluster_13",
+      "north_starflower_cluster_17",
+      "north_starflower_cluster_32",
+      "north_starflower_cluster_31"
+    ]
+  },
+  "finalSavedEditorCapacity": 3631
+}

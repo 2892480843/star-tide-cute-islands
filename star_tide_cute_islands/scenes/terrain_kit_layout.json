@@ -1,0 +1,13 @@
+{
+  "name": "星潮萌岛 · 星月步道与岛缘配景",
+  "placements": [
+    {"asset":"star_moon_cream_plaza", "name":"星月奶油拼花广场地台", "position":[6.5,0,-34], "yaw":-29, "walkSurfaces":["Low continuous paving base"]},
+    {"asset":"fairytale_pebble_tiles", "name":"童话卵石步道砖", "position":[13,0,-30.25], "yaw":-29, "walkSurfaces":["Stepping stone 1","Stepping stone 2","Stepping stone 3"]},
+    {"asset":"fairytale_cake_terrace", "name":"童话双层蛋糕圆台", "position":[21,0,-25.7], "yaw":0, "walkSurfaces":["Lower peach terrace","Upper mint terrace"]},
+    {"asset":"star_flowerbed_fence", "name":"星星花坛围栏", "position":[22.8,0,-31.1], "yaw":162},
+    {"asset":"starlight_shrub_cluster", "name":"星草双灌木组合簇", "position":[25.8,0,-29.6], "yaw":-24},
+    {"asset":"candy_cliff_cloud_edging", "name":"糖果悬崖云岩包边", "position":[21,-0.2,-56.3], "yaw":162},
+    {"asset":"star_sea_waterfall_pool", "name":"星海瀑布浪花潭", "position":[31,-16.22,187.5], "yaw":0},
+    {"asset":"galaxy_marshmallow_cloud_bed", "name":"星河棉花糖云毯", "position":[11,-24,-83], "yaw":-14}
+  ]
+}

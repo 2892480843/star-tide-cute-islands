@@ -1,0 +1,28 @@
+{
+  "mainLightPitch": 39,
+  "mainLightYaw": 37,
+  "mainLightColor": "#FFF0DC",
+  "mainLightStrength": 1.36,
+  "shadowStrength": 0.17,
+  "flareEnable": false,
+  "skyboxTextureResourceAsset": {
+    "uri": "hamlet-ugc/aigc_editor/MarsWorld_sky01_Universe02.tga",
+    "assetId": "11314805761538"
+  },
+  "characterAmbientEnable": true,
+  "characterAmbient": "#A6B3E0",
+  "enableCharacterLight": true,
+  "characterLightColor": "#FFF0D8",
+  "characterStrenght": 2.05,
+  "characterCubemapEnable": false,
+  "fogEnable": true,
+  "fogColor": "#7B7DB3",
+  "startFog": 90,
+  "endFog": 360,
+  "enablePostProcess": true,
+  "bloomEnabled": true,
+  "bloomIntensity": 0.49,
+  "bloomThreshold": 1.07,
+  "bloomScatter": 0.41,
+  "vignette": false
+}

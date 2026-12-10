@@ -1,0 +1,16 @@
+{
+  "mainLightColor": "#FFE3C0",
+  "mainLightStrength": 0.89,
+  "shadowStrength": 0,
+  "characterAmbient": "#C3C5F3",
+  "characterLightColor": "#FFE6CF",
+  "characterStrenght": 1.9,
+  "fogColor": "#2B3570",
+  "startFog": 154,
+  "endFog": 545,
+  "bloomEnabled": true,
+  "bloomColor": "#FFE4F2",
+  "bloomThreshold": 1.08,
+  "bloomIntensity": 0.31,
+  "bloomScatter": 0.42
+}

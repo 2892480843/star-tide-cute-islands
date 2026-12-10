@@ -1,0 +1,503 @@
+{
+  "format": "GLB 2.0",
+  "units": "m",
+  "up_axis": "+Y",
+  "front_axis": "+Z",
+  "assets": [
+    {
+      "id": "startrack_coaster_station",
+      "title": "星轨糖果过山车站台",
+      "group": "rides",
+      "file": "startrack_coaster_station.glb",
+      "triangles": 14684,
+      "min_triangles": 1,
+      "max_triangles": 15000,
+      "dimensions_m_xyz": [
+        7.096,
+        5.62,
+        13.195
+      ],
+      "anchors": {
+        "PlatformBoarding": "站台登车点",
+        "StationTrackIn": "轨道入口，原点高度为轨顶",
+        "StationTrackOut": "轨道出口，原点高度为轨顶"
+      }
+    },
+    {
+      "id": "startrack_coaster_train",
+      "title": "三节星轨糖果过山车",
+      "group": "rides",
+      "file": "startrack_coaster_train.glb",
+      "triangles": 5406,
+      "min_triangles": 1,
+      "max_triangles": 6000,
+      "dimensions_m_xyz": [
+        2.049,
+        2.099,
+        7.372
+      ],
+      "anchors": {
+        "Car_Lead": "车厢独立转轴",
+        "Seat_Lead": "乘客坐垫位置，面朝车头",
+        "Car_Middle": "车厢独立转轴",
+        "Seat_Middle": "乘客坐垫位置，面朝车头",
+        "Car_Tail": "车厢独立转轴",
+        "Seat_Tail": "乘客坐垫位置，面朝车头",
+        "TrainForward": "车头方向",
+        "TrainRailContact": "车轮接触轨顶，对齐站台或星门轨道锚点"
+      }
+    },
+    {
+      "id": "startrack_coaster_star_gate",
+      "title": "星轨糖果五角星穿越拱门",
+      "group": "rides",
+      "file": "startrack_coaster_star_gate.glb",
+      "triangles": 5484,
+      "min_triangles": 1,
+      "max_triangles": 6000,
+      "dimensions_m_xyz": [
+        9.023,
+        8.64,
+        6.7
+      ],
+      "anchors": {
+        "StarGateCenter": "穿越中心",
+        "StarGateTrackIn": "星门轨道入口，轨顶离地 0.88 米",
+        "StarGateTrackOut": "星门轨道出口"
+      }
+    },
+    {
+      "id": "starlight_floor_piano",
+      "title": "星光大钢琴",
+      "group": "rides",
+      "file": "starlight_floor_piano.glb",
+      "triangles": 8884,
+      "min_triangles": 1,
+      "max_triangles": 10000,
+      "dimensions_m_xyz": [
+        10.15,
+        4.195,
+        3.83
+      ],
+      "anchors": {
+        "Key_A3": "白键转轴，向下按压",
+        "Key_As3": "蓝紫黑键转轴，向下按压",
+        "Key_B3": "白键转轴，向下按压",
+        "Key_C4": "白键转轴，向下按压",
+        "Key_Cs4": "蓝紫黑键转轴，向下按压",
+        "Key_D4": "白键转轴，向下按压",
+        "Key_Ds4": "蓝紫黑键转轴，向下按压",
+        "Key_E3": "白键转轴，向下按压",
+        "Key_E4": "白键转轴，向下按压",
+        "Key_F3": "白键转轴，向下按压",
+        "Key_F4": "白键转轴，向下按压",
+        "Key_Fs3": "蓝紫黑键转轴，向下按压",
+        "Key_G3": "白键转轴，向下按压",
+        "Key_Gs3": "蓝紫黑键转轴，向下按压"
+      }
+    },
+    {
+      "id": "cloud_bumper_car",
+      "title": "云朵碰碰车",
+      "group": "rides",
+      "file": "cloud_bumper_car.glb",
+      "triangles": 3956,
+      "min_triangles": 1,
+      "max_triangles": 4000,
+      "dimensions_m_xyz": [
+        2.653,
+        1.561,
+        2.77
+      ],
+      "anchors": {
+        "BumperDriverSeat": "座位中心，面朝发光星星"
+      }
+    },
+    {
+      "id": "candy_bumper_arena_fence",
+      "title": "圆形糖果碰碰车围栏",
+      "group": "rides",
+      "file": "candy_bumper_arena_fence.glb",
+      "triangles": 7020,
+      "min_triangles": 1,
+      "max_triangles": 8000,
+      "dimensions_m_xyz": [
+        11.544,
+        1.394,
+        11.312
+      ],
+      "anchors": {
+        "ArenaCenter": "围栏圆心，场地内半径约 5.3 米",
+        "ArenaEntry": "围栏入口中央"
+      }
+    },
+    {
+      "id": "star_dream_hot_air_balloon",
+      "title": "星梦热气球",
+      "group": "rides",
+      "file": "star_dream_hot_air_balloon.glb",
+      "triangles": 11652,
+      "min_triangles": 1,
+      "max_triangles": 12000,
+      "dimensions_m_xyz": [
+        8.984,
+        13.325,
+        8.978
+      ],
+      "anchors": {
+        "BalloonCenter": "气囊中心",
+        "BasketPassenger": "吊篮内部乘客落点"
+      }
+    },
+    {
+      "id": "star_cat_plaza_fountain",
+      "title": "星猫广场喷泉",
+      "group": "rides",
+      "file": "star_cat_plaza_fountain.glb",
+      "triangles": 9146,
+      "min_triangles": 1,
+      "max_triangles": 10000,
+      "dimensions_m_xyz": [
+        6.055,
+        3.893,
+        6.025
+      ],
+      "anchors": {
+        "FountainCatStar": "猫像手中星星中心",
+        "FountainCenter": "喷泉地面中心"
+      }
+    },
+    {
+      "id": "street_lamp_garland",
+      "title": "街景挂灯串",
+      "group": "rides",
+      "file": "street_lamp_garland.glb",
+      "triangles": 1992,
+      "min_triangles": 1,
+      "max_triangles": 2000,
+      "dimensions_m_xyz": [
+        7.1,
+        3.498,
+        0.528
+      ],
+      "anchors": {
+        "GarlandPostLeft": "左侧灯柱落点",
+        "GarlandPostRight": "右侧灯柱落点"
+      }
+    },
+    {
+      "id": "starlight_farm_plot",
+      "title": "星光种植田格",
+      "group": "farm_cave",
+      "file": "starlight_farm_plot.glb",
+      "triangles": 1892,
+      "min_triangles": 1,
+      "max_triangles": 2500,
+      "dimensions_m_xyz": [
+        3.181,
+        0.496,
+        2.951
+      ],
+      "anchors": {
+        "PlantCenter": "作物种植点"
+      }
+    },
+    {
+      "id": "glowing_starberry_cluster",
+      "title": "星莓簇",
+      "group": "farm_cave",
+      "file": "glowing_starberry_cluster.glb",
+      "triangles": 2146,
+      "min_triangles": 1,
+      "max_triangles": 2500,
+      "dimensions_m_xyz": [
+        1.706,
+        1.689,
+        0.972
+      ],
+      "anchors": {}
+    },
+    {
+      "id": "cloud_star_pumpkin",
+      "title": "云朵星南瓜",
+      "group": "farm_cave",
+      "file": "cloud_star_pumpkin.glb",
+      "triangles": 1944,
+      "min_triangles": 1,
+      "max_triangles": 2500,
+      "dimensions_m_xyz": [
+        1.591,
+        1.345,
+        1.453
+      ],
+      "anchors": {}
+    },
+    {
+      "id": "smiling_golden_sunflower",
+      "title": "黄金向日葵",
+      "group": "farm_cave",
+      "file": "smiling_golden_sunflower.glb",
+      "triangles": 2460,
+      "min_triangles": 1,
+      "max_triangles": 2500,
+      "dimensions_m_xyz": [
+        1.649,
+        2.315,
+        0.59
+      ],
+      "anchors": {}
+    },
+    {
+      "id": "pet_starlight_nest",
+      "title": "萌宠星光小窝",
+      "group": "farm_cave",
+      "file": "pet_starlight_nest.glb",
+      "triangles": 1976,
+      "min_triangles": 1,
+      "max_triangles": 2500,
+      "dimensions_m_xyz": [
+        2.384,
+        2.25,
+        1.789
+      ],
+      "anchors": {
+        "NestCushion": "宠物坐卧点"
+      }
+    },
+    {
+      "id": "star_sea_cave_arch",
+      "title": "星海洞窟拱门",
+      "group": "farm_cave",
+      "file": "star_sea_cave_arch.glb",
+      "triangles": 7004,
+      "min_triangles": 1,
+      "max_triangles": 15000,
+      "dimensions_m_xyz": [
+        8.601,
+        6.467,
+        3.2
+      ],
+      "anchors": {
+        "CaveThreshold": "洞窟拱门通道中心"
+      }
+    },
+    {
+      "id": "star_crystal_cluster",
+      "title": "星水晶簇",
+      "group": "farm_cave",
+      "file": "star_crystal_cluster.glb",
+      "triangles": 1096,
+      "min_triangles": 1,
+      "max_triangles": 3000,
+      "dimensions_m_xyz": [
+        2.388,
+        2.125,
+        1.502
+      ],
+      "anchors": {}
+    },
+    {
+      "id": "cave_bounce_mushroom",
+      "title": "洞窟跳跳大蘑菇",
+      "group": "farm_cave",
+      "file": "cave_bounce_mushroom.glb",
+      "triangles": 2402,
+      "min_triangles": 1,
+      "max_triangles": 3000,
+      "dimensions_m_xyz": [
+        3.195,
+        1.936,
+        3.127
+      ],
+      "anchors": {
+        "MushroomBounceTop": "蘑菇踏面中心"
+      }
+    },
+    {
+      "id": "cat_dessert_house",
+      "title": "猫猫甜品屋",
+      "group": "market_npcs",
+      "file": "cat_dessert_house.glb",
+      "triangles": 23516,
+      "min_triangles": 15000,
+      "max_triangles": 24000,
+      "dimensions_m_xyz": [
+        7.621,
+        7.804,
+        9.311
+      ],
+      "anchors": {
+        "DessertDoorHinge": "门扇转轴，默认打开",
+        "DessertEntrance": "奶油杯子蛋糕店门洞中心",
+        "DessertInterior": "店内地面与摆设参考点"
+      }
+    },
+    {
+      "id": "star_cloud_milk_tea_stand",
+      "title": "星云奶茶铺",
+      "group": "market_npcs",
+      "file": "star_cloud_milk_tea_stand.glb",
+      "triangles": 6640,
+      "min_triangles": 1,
+      "max_triangles": 8000,
+      "dimensions_m_xyz": [
+        4.72,
+        7.374,
+        3.649
+      ],
+      "anchors": {
+        "MilkTeaCounter": "奶茶铺服务位置"
+      }
+    },
+    {
+      "id": "star_sugar_art_stand",
+      "title": "糖画小摊",
+      "group": "market_npcs",
+      "file": "star_sugar_art_stand.glb",
+      "triangles": 6804,
+      "min_triangles": 1,
+      "max_triangles": 8000,
+      "dimensions_m_xyz": [
+        3.709,
+        3.924,
+        2.635
+      ],
+      "anchors": {
+        "SugarCounter": "糖画摊服务位置"
+      }
+    },
+    {
+      "id": "lucky_star_capsule_machine",
+      "title": "幸运星扭蛋机",
+      "group": "market_npcs",
+      "file": "lucky_star_capsule_machine.glb",
+      "triangles": 7732,
+      "min_triangles": 1,
+      "max_triangles": 8000,
+      "dimensions_m_xyz": [
+        1.924,
+        3.711,
+        2.118
+      ],
+      "anchors": {
+        "CapsuleCrank": "扭蛋机手柄转轴"
+      }
+    },
+    {
+      "id": "thousand_wish_glow_tree",
+      "title": "千愿荧光大树",
+      "group": "market_npcs",
+      "file": "thousand_wish_glow_tree.glb",
+      "triangles": 16166,
+      "min_triangles": 1,
+      "max_triangles": 18000,
+      "dimensions_m_xyz": [
+        8.817,
+        8.254,
+        6.451
+      ],
+      "anchors": {
+        "WishTreeApproach": "大树正面交互位置"
+      }
+    },
+    {
+      "id": "npc_lamp_chef_cat",
+      "title": "炼灯猫店长",
+      "group": "market_npcs",
+      "file": "npc_lamp_chef_cat.glb",
+      "triangles": 4344,
+      "min_triangles": 1,
+      "max_triangles": 4500,
+      "dimensions_m_xyz": [
+        1.817,
+        2.784,
+        1.322
+      ],
+      "anchors": {
+        "npc_lamp_chef_cat_Arm_L": "手臂转轴",
+        "npc_lamp_chef_cat_Arm_R": "手臂转轴",
+        "npc_lamp_chef_cat_Head": "头部转轴"
+      }
+    },
+    {
+      "id": "npc_farm_cloud_rabbit",
+      "title": "农场云兔",
+      "group": "market_npcs",
+      "file": "npc_farm_cloud_rabbit.glb",
+      "triangles": 4446,
+      "min_triangles": 1,
+      "max_triangles": 4500,
+      "dimensions_m_xyz": [
+        1.974,
+        2.604,
+        1.553
+      ],
+      "anchors": {
+        "npc_farm_cloud_rabbit_Arm_L": "手臂转轴",
+        "npc_farm_cloud_rabbit_Arm_R": "手臂转轴",
+        "npc_farm_cloud_rabbit_Head": "头部转轴",
+        "RabbitStrawHat": "农场云兔草帽",
+        "RabbitHarvestBasket": "云兔背篓"
+      }
+    },
+    {
+      "id": "npc_harbor_seal_captain",
+      "title": "码头海豹船长",
+      "group": "market_npcs",
+      "file": "npc_harbor_seal_captain.glb",
+      "triangles": 3730,
+      "min_triangles": 1,
+      "max_triangles": 4500,
+      "dimensions_m_xyz": [
+        1.941,
+        2.54,
+        1.718
+      ],
+      "anchors": {
+        "npc_harbor_seal_captain_Arm_L": "手臂转轴",
+        "npc_harbor_seal_captain_Arm_R": "手臂转轴",
+        "npc_harbor_seal_captain_Head": "头部转轴",
+        "SailorCap": "海豹船长水手帽"
+      }
+    },
+    {
+      "id": "npc_amusement_fox_director",
+      "title": "游乐园狐狸园长",
+      "group": "market_npcs",
+      "file": "npc_amusement_fox_director.glb",
+      "triangles": 4238,
+      "min_triangles": 1,
+      "max_triangles": 4500,
+      "dimensions_m_xyz": [
+        2.32,
+        2.819,
+        1.478
+      ],
+      "anchors": {
+        "npc_amusement_fox_director_Arm_L": "手臂转轴",
+        "npc_amusement_fox_director_Arm_R": "手臂转轴",
+        "npc_amusement_fox_director_Head": "头部转轴",
+        "FoxStarTopHat": "狐狸园长的星星礼帽"
+      }
+    },
+    {
+      "id": "npc_stargazing_owl_priest",
+      "title": "观星猫头鹰祭司",
+      "group": "market_npcs",
+      "file": "npc_stargazing_owl_priest.glb",
+      "triangles": 4404,
+      "min_triangles": 1,
+      "max_triangles": 4500,
+      "dimensions_m_xyz": [
+        1.782,
+        2.462,
+        1.371
+      ],
+      "anchors": {
+        "npc_stargazing_owl_priest_Arm_L": "手臂转轴",
+        "npc_stargazing_owl_priest_Arm_R": "手臂转轴",
+        "npc_stargazing_owl_priest_Head": "头部转轴"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "baseLayout": "scenes/expansion_e2_layout.json",
+  "editorCapacityBefore": 3907,
+  "editorCapacityAfter": 3796,
+  "removedPlacements": {
+    "main": [
+      "main_distant_cloud_01",
+      "main_distant_cloud_05",
+      "main_starflower_cluster_28",
+      "main_starflower_cluster_39",
+      "main_starflower_cluster_22",
+      "main_starflower_cluster_04"
+    ],
+    "east": [
+      "east_distant_cloud_01",
+      "east_distant_cloud_10",
+      "east_starflower_cluster_36",
+      "east_starflower_cluster_05",
+      "east_starflower_cluster_37",
+      "east_starflower_cluster_16"
+    ],
+    "west": [
+      "west_distant_cloud_02",
+      "west_distant_cloud_05",
+      "west_starflower_cluster_29",
+      "west_starflower_cluster_33",
+      "west_starflower_cluster_12",
+      "west_starflower_cluster_40"
+    ],
+    "south": [
+      "south_distant_cloud_03",
+      "south_distant_cloud_08",
+      "south_starflower_cluster_15",
+      "south_starflower_cluster_19",
+      "south_starflower_cluster_36",
+      "south_starflower_cluster_02"
+    ],
+    "north": [
+      "north_distant_cloud_06",
+      "north_distant_cloud_03",
+      "north_starflower_cluster_40",
+      "north_starflower_cluster_11",
+      "north_starflower_cluster_07",
+      "north_starflower_cluster_01"
+    ],
+    "carnival": [
+      "carnival_distant_cloud_07",
+      "carnival_distant_cloud_08",
+      "carnival_starflower_cluster_23",
+      "carnival_starflower_cluster_28",
+      "carnival_starflower_cluster_02",
+      "carnival_starflower_cluster_16"
+    ],
+    "pet_farm": [
+      "pet_farm_distant_cloud_08",
+      "pet_farm_distant_cloud_04",
+      "pet_farm_starflower_cluster_24",
+      "pet_farm_starflower_cluster_02",
+      "pet_farm_starflower_cluster_38",
+      "pet_farm_starflower_cluster_21"
+    ]
+  }
+}

@@ -1,0 +1,624 @@
+{
+  "world": "星潮萌岛奇幻浮空大世界",
+  "pass": "G2",
+  "platform": "macOS arm64，造世界编辑器本地运行",
+  "capacity": {
+    "before": 3787,
+    "editor_reading": 3873,
+    "limit": 5000,
+    "percent": 77.46,
+    "g2_ceiling": 4300
+  },
+  "saved_operation": {
+    "operationId": "a51582588d67b8ffd6b45b0517abc2dda7dee04ce138bf7f8fa26d1d548a5493",
+    "status": "committed",
+    "hasUnsavedChanges": false,
+    "requestId": "star-tide-g2-paving-save-1"
+  },
+  "scene_group_id": "653546225",
+  "replaced_decoration_nodes": [
+    "bumper_arena_paving",
+    "farm_burrow_paving",
+    "farm_dessert_paving",
+    "farm_garden_paving",
+    "farm_welcome_paving",
+    "piano_plaza",
+    "welcome_paving"
+  ],
+  "colliding_paving_meshes": 0,
+  "paving_meshes": 36,
+  "coverage": {
+    "main": {
+      "label": "糖云灯市",
+      "width_m": 4.7,
+      "hub": [
+        0,
+        -7.4
+      ],
+      "bridges": [
+        "main_east",
+        "main_west",
+        "main_south",
+        "main_north",
+        "main_carnival",
+        "main_farm"
+      ],
+      "stops": {
+        "棉花云牌坊": [
+          0,
+          -27.8
+        ],
+        "传送碑列": [
+          0,
+          -7.4
+        ],
+        "星猫抓娃娃机": [
+          -18,
+          -0.5
+        ],
+        "百工炼灯坊": [
+          -20.7,
+          10.5
+        ],
+        "西侧花园": [
+          -33,
+          24
+        ],
+        "星猫喷泉": [
+          10,
+          20.4
+        ],
+        "烟火市集摊位": [
+          24,
+          8.8
+        ],
+        "祈愿天灯": [
+          22,
+          13.9
+        ],
+        "留影位 1": [
+          -8,
+          -20
+        ],
+        "留影位 2": [
+          26,
+          22
+        ],
+        "千愿树留影": [
+          26,
+          31.8
+        ],
+        "热气球登台口": [
+          40,
+          -14
+        ],
+        "滑索落点": [
+          40,
+          -4
+        ],
+        "东侧花园": [
+          34,
+          30
+        ]
+      },
+      "centerline_m": 456.9,
+      "junctions_connected": true,
+      "path_accents": 110
+    },
+    "pet_farm": {
+      "label": "萌宠农场",
+      "width_m": 4.05,
+      "hub": [
+        -127,
+        132
+      ],
+      "bridges": [
+        "main_farm",
+        "west_farm",
+        "farm_south"
+      ],
+      "stops": {
+        "返回传送碑": [
+          -127,
+          132
+        ],
+        "甜品屋台阶入口": [
+          -135,
+          149.5
+        ],
+        "萌宠窝前排": [
+          -117,
+          143.5
+        ],
+        "萌宠窝后排": [
+          -117,
+          153.5
+        ],
+        "星果田前门": [
+          -151,
+          124.5
+        ],
+        "星果田内通道": [
+          -151.8,
+          133.85
+        ],
+        "星果田后门": [
+          -153,
+          142
+        ],
+        "作物展示": [
+          -153,
+          145.2
+        ]
+      },
+      "centerline_m": 229.2,
+      "junctions_connected": true,
+      "path_accents": 35
+    },
+    "carnival": {
+      "label": "糖果游乐场",
+      "width_m": 4.45,
+      "hub": [
+        127,
+        -132.5
+      ],
+      "bridges": [
+        "main_carnival",
+        "east_carnival",
+        "carnival_north"
+      ],
+      "stops": {
+        "返回传送碑": [
+          127,
+          -132.5
+        ],
+        "迎宾广场": [
+          133.5,
+          -132.4
+        ],
+        "大钢琴缓坡入口": [
+          118,
+          -129.1
+        ],
+        "碰碰车入口": [
+          152,
+          -129.2
+        ],
+        "过山车站台登车口": [
+          147.8,
+          -154.6
+        ],
+        "轨下休息区": [
+          122,
+          -149.2
+        ],
+        "狐导演": [
+          139.8,
+          -126.6
+        ]
+      },
+      "centerline_m": 204.9,
+      "junctions_connected": true,
+      "path_accents": 33
+    },
+    "east": {
+      "label": "云谷跑酷",
+      "width_m": 4.1,
+      "hub": [
+        109,
+        -10
+      ],
+      "bridges": [
+        "main_east",
+        "east_carnival",
+        "south_east"
+      ],
+      "stops": {
+        "返回传送碑": [
+          109,
+          -10
+        ],
+        "跑酷起点": [
+          110,
+          6
+        ],
+        "拾取与猫咪休憩": [
+          139,
+          -16
+        ],
+        "风车地面观景点": [
+          170,
+          -16.6
+        ],
+        "云谷跑道侧道": [
+          153,
+          18.8
+        ]
+      },
+      "centerline_m": 220.1,
+      "junctions_connected": true,
+      "path_accents": 57
+    },
+    "west": {
+      "label": "猫铃谜境",
+      "width_m": 3.9,
+      "hub": [
+        -111,
+        -12.3
+      ],
+      "bridges": [
+        "main_west",
+        "north_west",
+        "west_farm"
+      ],
+      "stops": {
+        "返回传送碑": [
+          -111,
+          -12.3
+        ],
+        "猫铃线索牌": [
+          -121,
+          -11
+        ],
+        "五色猫铃": [
+          -145,
+          -10
+        ],
+        "亭台留影登台口": [
+          -144.9,
+          7.5
+        ],
+        "猫铃门": [
+          -163,
+          13.5
+        ],
+        "星球机关": [
+          -165.5,
+          19.9
+        ],
+        "双踏板": [
+          -163.2,
+          25
+        ],
+        "秘桥登台口": [
+          -163,
+          31
+        ],
+        "林间休息区": [
+          -173.3,
+          15.5
+        ]
+      },
+      "centerline_m": 264.7,
+      "junctions_connected": true,
+      "path_accents": 65
+    },
+    "south": {
+      "label": "星海垂钓湾",
+      "width_m": 4.5,
+      "hub": [
+        7,
+        122.5
+      ],
+      "bridges": [
+        "main_south",
+        "farm_south",
+        "south_east"
+      ],
+      "stops": {
+        "返回传送碑": [
+          7,
+          122.5
+        ],
+        "鱼饵小摊": [
+          -3.8,
+          134.8
+        ],
+        "萌宠草坪": [
+          -15.6,
+          139
+        ],
+        "水晶洞现有下坡入口": [
+          27.06,
+          181.08
+        ],
+        "木码头登台口": [
+          -9,
+          193.2
+        ],
+        "浅滩护岸": [
+          15,
+          182.5
+        ]
+      },
+      "centerline_m": 239.8,
+      "junctions_connected": true,
+      "path_accents": 66
+    },
+    "north": {
+      "label": "观星游乐云顶",
+      "width_m": 4.3,
+      "hub": [
+        8,
+        -174.4
+      ],
+      "bridges": [
+        "main_north",
+        "carnival_north",
+        "north_west"
+      ],
+      "stops": {
+        "返回传送碑": [
+          8,
+          -174.4
+        ],
+        "赛车车库": [
+          11.6,
+          -170
+        ],
+        "热气球斜坡入口": [
+          -30.8,
+          -175
+        ],
+        "摩天轮登台口与留影": [
+          -20,
+          -145
+        ],
+        "观星祭坛柔坡入口": [
+          19,
+          -136.6
+        ],
+        "祭坛旁留影位": [
+          23,
+          -138.2
+        ],
+        "赛车场草坪观赛席": [
+          -7,
+          -158.5
+        ]
+      },
+      "centerline_m": 250.9,
+      "junctions_connected": true,
+      "path_accents": 59
+    }
+  },
+  "walk_checks": {
+    "主岛广场主街": {
+      "pass": true,
+      "case": "walk_main",
+      "fault": null,
+      "floor": 0,
+      "deck": 0,
+      "startFeet": {
+        "x": 4.099999904632568,
+        "y": 0.0021499693393707275,
+        "z": 1.600000023841858
+      },
+      "finalFeet": {
+        "x": 8.031476974487305,
+        "y": 0.0021499963477253914,
+        "z": 10.067797660827637
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "农场田区至甜品屋迎宾垫": {
+      "pass": true,
+      "case": "walk_pet_farm",
+      "fault": null,
+      "floor": -4,
+      "deck": -4,
+      "startFeet": {
+        "x": -139.60000610351562,
+        "y": -3.997850179672241,
+        "z": 141.10000610351562
+      },
+      "finalFeet": {
+        "x": -135.01773071289062,
+        "y": -3.998835563659668,
+        "z": 147.47535705566406
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "游乐场迎宾广场至碰碰车支路": {
+      "pass": true,
+      "case": "walk_carnival",
+      "fault": null,
+      "floor": 24,
+      "deck": 24,
+      "startFeet": {
+        "x": 133.60000610351562,
+        "y": 24.00214958190918,
+        "z": -132.5
+      },
+      "finalFeet": {
+        "x": 142.7825164794922,
+        "y": 24.00214958190918,
+        "z": -132.7994384765625
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "东岛步道至跑酷起跑格": {
+      "pass": true,
+      "case": "walk_east",
+      "fault": null,
+      "floor": 10,
+      "deck": 10,
+      "startFeet": {
+        "x": 109,
+        "y": 10.00214958190918,
+        "z": -1.7000000476837158
+      },
+      "finalFeet": {
+        "x": 109.98931121826172,
+        "y": 10.00214958190918,
+        "z": 5.225245475769043
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "西岛五色猫铃石径": {
+      "pass": true,
+      "case": "walk_west",
+      "fault": null,
+      "floor": 5,
+      "deck": 5,
+      "startFeet": {
+        "x": -134,
+        "y": 5.002150058746338,
+        "z": -10
+      },
+      "finalFeet": {
+        "x": -142.90003967285156,
+        "y": 5.002150058746338,
+        "z": -10
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "南岛步道至木码头": {
+      "pass": true,
+      "case": "caramel_deck",
+      "fault": null,
+      "floor": -12,
+      "deck": -12.006747245788574,
+      "startFeet": {
+        "x": -9,
+        "y": -11.99785041809082,
+        "z": 189.3000030517578
+      },
+      "finalFeet": {
+        "x": -9,
+        "y": -11.972798347473145,
+        "z": 196.52223205566406
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    },
+    "北岛侧路至祭坛接坡入口": {
+      "pass": true,
+      "case": "walk_north",
+      "fault": null,
+      "floor": 32,
+      "deck": 32,
+      "startFeet": {
+        "x": 9.5,
+        "y": 32.00215148925781,
+        "z": -138.3000030517578
+      },
+      "finalFeet": {
+        "x": 18.91868019104004,
+        "y": 32.00215148925781,
+        "z": -136.6145477294922
+      },
+      "grounded": true,
+      "jumpInputs": 0,
+      "longestNoProgressFrames": 0
+    }
+  },
+  "ground_support_probes": {
+    "main_gate": [
+      {
+        "name": "walk_main",
+        "y": 0
+      }
+    ],
+    "farm_steps": [
+      {
+        "name": "g1_walk_dessert",
+        "y": -3.6997
+      },
+      {
+        "name": "walk_pet_farm",
+        "y": -4
+      }
+    ],
+    "carnival_arena": [
+      {
+        "name": "walk_carnival",
+        "y": 24
+      }
+    ],
+    "carnival_coaster": [
+      {
+        "name": "walk_carnival",
+        "y": 24
+      }
+    ],
+    "east_parkour_start": [
+      {
+        "name": "walk_east",
+        "y": 10
+      }
+    ],
+    "east_parkour_finish": [
+      {
+        "name": "walk_parkour_12",
+        "y": 37
+      }
+    ],
+    "west_puzzle": [
+      {
+        "name": "walk_west",
+        "y": 5
+      }
+    ],
+    "south_dock_approach": [
+      {
+        "name": "caramel_deck",
+        "y": -11.97
+      },
+      {
+        "name": "walk_south",
+        "y": -12.288
+      }
+    ],
+    "south_dock_overlap": [
+      {
+        "name": "caramel_deck",
+        "y": -11.97
+      }
+    ],
+    "south_dock_center": [
+      {
+        "name": "caramel_deck",
+        "y": -11.97
+      }
+    ],
+    "south_aquarium": [
+      {
+        "name": "caramel_deck",
+        "y": -11.97
+      }
+    ],
+    "north_altar_approach": [
+      {
+        "name": "walk_north",
+        "y": 32
+      }
+    ],
+    "north_race_garage": [
+      {
+        "name": "walk_north",
+        "y": 32
+      }
+    ]
+  },
+  "embedded_script_records_equal_at_g2_save": 44,
+  "parallel_script_updates": [
+    "navigation_and_hud.lua"
+  ],
+  "temporary_runtime_hooks": [],
+  "previews": {
+    "carnival": "pass_g2_carnival_preview.png",
+    "farm": "pass_g2_farm_preview.png"
+  }
+}
